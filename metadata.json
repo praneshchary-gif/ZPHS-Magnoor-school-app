@@ -1,0 +1,6 @@
+{
+  "name": "ZPHS Maganoor School",
+  "description": "ZPHS Maganoor School Management: UDISE+ Excel Batch Import, Formative & Summative Assessments (FA/SA), LIP Subject Competency Tracking, and Daily Attendance",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
