@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZPHS Maganoor — UDISE+ Profile & CCE Marks</title>
+<style>
+:root{--primary:#1B4965;--accent:#E8920A;--bg:#FBF7EE;--card:#fff;--text:#2b2b2b;--muted:#6b7280;--border:#e5e0d4;--ok:#1e7b4a;--warn:#b7791f;--bad:#b42318;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans Telugu",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+.app{display:flex;min-height:100vh}
+.menu-btn{display:none;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-size:18px;margin-right:10px;cursor:pointer}
+@media (max-width:760px){
+ .app{display:block}
+ aside{position:fixed!important;left:0;top:0;bottom:0;width:min(82vw,290px)!important;height:100vh;z-index:50;transform:translateX(-100%)!important;transition:transform .2s}
+ aside.open{transform:translateX(0)!important;box-shadow:2px 0 12px rgba(0,0,0,.3)}
+ main{width:100%}
+ .menu-btn{display:inline-block}
+ header.top{padding:10px 12px;flex-wrap:wrap;gap:8px;align-items:center}
+ header.top h1{font-size:16px;flex:1;min-width:0}
+ .content{padding:12px;max-width:100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fields{grid-template-columns:1fr}
+ .card{padding:14px;overflow-x:auto}
+ button.btn{min-height:40px}
+}
+aside{width:250px;background:var(--primary);color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0}
+.brand{padding:18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.brand b{font-family:Poppins,sans-serif;font-size:15px;display:block}
+.brand small{opacity:.8}
+aside h4{margin:16px 18px 6px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;opacity:.7}
+button.nav{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:9px 18px;cursor:pointer;font:inherit}
+button.nav:hover{background:rgba(255,255,255,.1)}
+button.nav.on{background:var(--accent);color:#1f1f1f;font-weight:600}
+main{flex:1;min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:14px 26px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+header.top h1{font-size:18px;margin:0;color:var(--primary);font-family:Poppins,sans-serif}
+.content{padding:24px 26px;max-width:1300px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+.card h2{margin:0 0 14px;font-size:15px;color:var(--primary);font-family:Poppins,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 16px}
+label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:4px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cfc8b8;border-radius:7px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(27,73,101,.25);border-color:var(--primary)}
+input.bad{border-color:var(--bad);background:#fff5f5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:7px;border:1px solid transparent;background:var(--primary);color:#fff;cursor:pointer;font:600 13px Inter,sans-serif;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}
+.btn.acc{background:var(--accent);color:#1f1f1f}
+.btn.ghost{background:#fff;color:var(--primary);border-color:var(--border)}
+.btn.danger{background:var(--bad)}
+.btn.sm{padding:4px 9px;font-size:12px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--primary);color:#fff;text-align:left;padding:9px;font-size:12px;white-space:nowrap}
+td{padding:7px 9px;border-bottom:1px solid #eee;vertical-align:middle}
+tr:hover td{background:#faf7f0}
+td input{padding:4px 6px;width:72px}
+.num{text-align:right}
+.badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:#eef2f6;color:var(--primary)}
+.badge.ok{background:#e3f5ea;color:var(--ok)}
+.badge.warn{background:#fdf1d8;color:var(--warn)}
+.badge.bad{background:#fde6e4;color:var(--bad)}
+.stat{border-left:4px solid var(--accent)}
+.stat .v{font:700 26px Poppins,sans-serif;color:var(--primary)}
+.stat .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:9px 14px;cursor:pointer;font:600 13px Poppins,sans-serif;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--accent)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--primary);color:#fff;padding:12px 18px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;z-index:99;max-width:420px}
+.toast.bad{background:var(--bad)}
+.muted{color:var(--muted)}
+.empty{padding:30px;text-align:center;color:var(--muted)}
+.errbox{background:#fde6e4;color:var(--bad);border:1px solid #f0b4ae;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+.errbox ul{margin:4px 0 0 18px;padding:0}
+.sheet{background:#fff;padding:26px;color:#000;font-family:"Times New Roman",serif;border:2px solid #000;max-width:820px;margin:0 auto}
+.sheet h2,.sheet h3{text-align:center;margin:4px 0}
+.sheet th{background:#ddd;color:#000}
+.sheet td,.sheet th{border:1px solid #000}
+@media print{
+  body *{visibility:hidden!important}
+  #printArea,#printArea *{visibility:visible!important}
+  #printArea{position:absolute;left:0;top:0;width:100%;background:#fff}
+  .noprint{display:none!important}
+  .card{border:0;box-shadow:none}
+}
+@media print{.no-print{display:none!important}}
+.lb-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.lb-grid{grid-template-columns:1fr}}
+.lb-list{border:1px solid #d9dee7;border-radius:8px;min-height:120px;max-height:360px;overflow:auto;padding:6px}
+.lb-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #eef1f5;background:#fff;cursor:grab}
+.lb-item:hover{background:#f6f8fb}
+
+/* ===== visual refresh: app-style look ===== */
+body{font-size:15px;background:#F3F5F8;color:#1f2933;-webkit-font-smoothing:antialiased}
+aside{background:linear-gradient(180deg,#153d55 0%,#1B4965 55%,#1f5577 100%);box-shadow:4px 0 24px rgba(0,0,0,.06)}
+.brand{padding:22px 20px 18px;border-bottom:none}
+.brand b{font-size:17px;letter-spacing:.2px}
+aside h4{margin:22px 20px 8px;font-size:10.5px;letter-spacing:1.2px;opacity:.6}
+button.nav{padding:11px 20px;margin:2px 10px;width:calc(100% - 20px);border-radius:10px;font-size:14px}
+button.nav:hover{background:rgba(255,255,255,.12)}
+button.nav.on{background:#E8920A;color:#1a1a1a;box-shadow:0 4px 14px rgba(232,146,10,.35)}
+header.top{background:rgba(255,255,255,.94);border-bottom:none;box-shadow:0 1px 0 #e6eaf0,0 6px 16px rgba(16,24,40,.04);padding:14px 28px}
+header.top h1{font-size:20px;font-weight:700}
+.content{padding:26px 28px}
+.card{background:#fff;border:1px solid #e6ebf1;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,24,40,.05);margin-bottom:18px}
+.card h2{font-size:16px;margin-bottom:14px;color:#16405a}
+.grid{gap:16px}
+.stat{border:1px solid #e6ebf1;border-left:4px solid #E8920A;border-radius:14px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,40,.05);transition:transform .15s,box-shadow .15s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(16,24,40,.08)}
+.stat .v{font-size:30px}
+.stat .l{font-size:11.5px;font-weight:600;color:#6b7785}
+label{font-size:12.5px;color:#4b5563;font-weight:600;margin-bottom:6px}
+input,select,textarea{border:1px solid #d5dce6;border-radius:10px;padding:10px 12px;font-size:15px;background:#fbfcfd;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1B4965;box-shadow:0 0 0 3px rgba(27,73,101,.15);background:#fff}
+.btn{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(27,73,101,.18);transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{box-shadow:none;background:#fff;border-color:#d5dce6;color:#1B4965}
+.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.tabs button{font-size:14px}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f3f6fa;color:#445566;font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;padding:11px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:11px 12px;border-bottom:1px solid #f0f2f5}
+tr:hover td{background:#f8fafc}
+.badge{padding:3px 10px;font-size:11.5px}
+.toast{border-radius:12px;padding:14px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media (max-width:760px){
+ .content{padding:14px}
+ header.top{padding:12px 14px}
+ header.top h1{font-size:17px}
+ .stat .v{font-size:26px}
+ button.nav{padding:13px 20px}
+ input,select,textarea{font-size:16px;min-height:44px}
+ .card{padding:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .fields{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><b id="brandName">ZPHS Maganoor</b><small>UDISE+ · CCE · Telangana</small></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* ==================== CONSTANTS & STATE ==================== */
+const KEY='zphs_pro_v2', LANG_KEY='zphs_lang';
+const CLASSES=['VI','VII','VIII','IX','X'];
+const SECTIONS=['A','B','C'];
+const STATUSES=['Active','TC Issued','Dropped Out','Passed Out','Removed (Long Absent)'];
+const DEFAULT_SETTINGS={
+  schoolName:'ZPHS Maganoor', schoolNameTe:'జెడ్‌పీఎచ్‌ఎస్‌ మగనూర్‌',
+  udise:'', district:'Narayanpet', mandal:'Maganoor', hm:'', phone:'',
+  academicYear:'2026-27',
+  maxMarks:{T1:5,T2:5,T3:5,T4:20,EXAM:80,PHY:50,BIO:40,SFA:10,CO:50},
+  longAbsentDays:30,
+  subjects:['Telugu','Hindi','English','Mathematics','Science','Social Studies']
+};
+const PROFILE=[
+  {title:'Admission & Enrolment',fields:[
+    ['admissionDate','Admission Date (Admn date)','date'],
+    ['joiningDate','Date of Joining School','date'],
+    ['class','Class *','select',CLASSES],
+    ['section','Section *','select',SECTIONS],
+    ['rollNo','Roll No','number'],
+    ['medium','Medium *','select',['Telugu','English','Urdu']],
+    ['status','Status','select',STATUSES],
+    ['previousSchool','Previous School','text']]},
+  {title:'Student Identity (UDISE+ / APAAR)',fields:[
+    ['admNo','Admission No (Admn No)','text'],
+    ['name','Name (English) *','text'],
+    ['nameTe','Name (Telugu)','text'],
+    ['dob','Date of Birth *','date'],
+    ['gender','Gender *','select',[['M','Male'],['F','Female'],['T','Transgender']]],
+    ['aadhaar','Aadhaar (12 digits)','text'],
+    ['apaar','APAAR ID (12 digits)','text'],
+    ['pen','PEN','text'],
+    ['identificationMarks','Moles / Identification Marks','text'],
+    ['udiseStuId','UDISE Student ID','text'],
+    ['stateCode','Student State Code','text']]},
+  {title:'Social & Other Details',fields:[
+    ['category','Social Category *','select',['SC','ST','BC-A','BC-B','BC-C','BC-D','BC-E','OC','EWS','Minority']],
+    ['casteName','Caste Name','text'],
+    ['religion','Religion','select',['Hindu','Muslim','Christian','Sikh','Buddhist','Jain','Other']],
+    ['motherTongue','Mother Tongue','select',['Telugu','Urdu','Hindi','Kannada','Marathi','English','Other']],
+    ['bpl','BPL Family','select',['No','Yes']],
+    ['cwsn','CWSN (Special Needs)','select',['No','Yes']],
+    ['cwsnType','CWSN Disability Type','text'],
+    ['scholarship','Scholarship Eligible','select',['No','Yes']],
+    ['mobile','Student Mobile (cell no)','tel']]},
+  {title:'Parents / Guardian',fields:[
+    ['fatherName','Father Name *','text'],
+    ['motherName','Mother Name','text'],
+    ['fatherAadhaar','Father Aadhaar (12 digits)','text'],
+    ['motherAadhaar','Mother Aadhaar (12 digits)','text'],
+    ['guardianName','Guardian Name','text'],
+    ['parentMobile','Parent Mobile (10 digits) *','tel']]},
+  {title:'Address',fields:[
+    ['address','House No / Street (Address)','textarea'],
+    ['nativeVillage','Native Village','text'],
+    ['distanceToSchool','Distance from native village to school (km)','text'],
+    ['village','Village / Town','text'],
+    ['mandal','Mandal','text'],
+    ['district','District','text'],
+    ['pincode','Pincode (6 digits)','text']]},
+  {title:'Bank Details (scholarship / DBT)',fields:[
+    ['bankName','Bank Name','text'],
+    ['bankAccount','Account Number','text'],
+    ['ifsc','IFSC Code','text'],
+    ['bankHolder','Account Holder Name','text']]}
+];
+const LABEL={name:'Name',dob:'DOB',gender:'Gender',class:'Class',section:'Section',fatherName:'Father name',parentMobile:'Parent mobile',category:'Category','aadhaar/apaar':'Aadhaar or APAAR'};
+const REGS=[['adm','Admission Register'],['caste','Caste Register'],['religion','Religion Register'],['cwsn','CWSN Register'],['bpl','BPL Register'],['strength','Student Strength Register'],['bon','Bonafide Register'],['tc','TC Register']];
+const NAV=[
+  ['Main',[['dashboard','Dashboard','డాష్‌బోర్డ్‌','🏠']]],
+  ['Students (UDISE+)',[['students','Student Profiles','విద్యార్థులు','👥'],['addStudent','Add Student','కొత్త విద్యార్థి','➕'],['tcRemoved','TC / Removed','TC / తొలగింపు','🚪']]],
+  ['CCE Assessment',[['marks','Marks Entry (CCE)','మార్కుల నమోదు','📝'],['report','Progress Report','నివేదిక','📄'],['attendance','Attendance','హాజరు','📋'],['absentMsg','Parent Messages (SMS / WhatsApp)','తల్లిదండ్రుల సందేశాలు','📨'],['lip','LIP Tracker','LIP ట్రాకర్','📊'],['teachers','Teachers','ఉపాధ్యాయులు','🧑‍🏫'],['idCards','ID Cards','ID కార్డులు','🪪']]],
+  ['Certificates & Registers',[['certs','Certificates','సర్టిఫికెట్లు','🎓'],['registers','Registers','రిజిస్టర్లు','📖']]],
+  ['My Tabs',[['customTabs','Custom List','నా ట్యాబ్‌లు','🧩']]],
+  ['Data',[['udise','UDISE+ Export','యూడైస్‌ ఎగుమతి','⬆️'],['settings','Settings & Backup','సెట్టింగ్‌లు','⚙️']]]
+];
+const TITLES={idCards:['ID Cards','ID కార్డులు'],teachers:['Teachers','ఉపాధ్యాయులు'],lip:['LIP Tracker','LIP ట్రాకర్'],absentMsg:['Messages to parents','తల్లిదండ్రులకు సందేశాలు'],listBuilder:['List Builder','జాబితా'],customTabs:['Custom List','నా ట్యాబ్‌లు'],tcRemoved:['TC Issued / Removed Students','TC / తొలగింపు'],dashboard:['Dashboard','డాష్‌బోర్డ్‌'],students:['Student Profiles (UDISE+)','విద్యార్థి ప్రొఫైళ్లు'],studentForm:['Student Profile','విద్యార్థి వివరాలు'],marks:['CCE Marks Entry','మార్కుల నమోదు'],report:['Progress Report & Class Summary','నివేదిక'],attendance:['Attendance','హాజరు'],certs:['Certificates','సర్టిఫికెట్లు'],registers:['Government Registers','రిజిస్టర్లు'],udise:['UDISE+ Export','యూడైస్‌ ఎగుమతి'],settings:['Settings & Backup','సెట్టింగ్‌లు']};
+
+function blankDB(){return{settings:JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),students:[],marks:{},attendance:{},workDays:{},certs:[],custom:[],seq:{adm:0,bon:0,tc:0}};}
+function normalizeDB(d){
+  const out=Object.assign(blankDB(),d);
+  const st=Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),d.settings||{});
+  const mx=JSON.parse(JSON.stringify(DEFAULT_SETTINGS.maxMarks));
+  const oldMx=((d.settings||{}).maxMarks)||{};
+  if(oldMx.EXAM) Object.keys(mx).forEach(k=>{const v=+oldMx[k]; if(v>0) mx[k]=v;});
+  mx.T1=5; mx.T2=5; mx.T3=5; mx.T4=20;
+  st.maxMarks=mx;
+  if(!(st.longAbsentDays>0)) st.longAbsentDays=30;
+  delete st.bands; delete st.faWeight; delete st.saWeight;
+  out.settings=st;
+  out.seq=Object.assign({adm:0,bon:0,tc:0,tch:0},d.seq||{}); out.teachers=out.teachers||[];
+  out.workDays=out.workDays||{};
+  out.settings.assessMonths=Object.assign({},out.settings.assessMonths||{});
+  out.tombs=Object.assign({},out.tombs||{});
+  out.lip=out.lip||{};
+  out.students=out.students||[]; out.marks=out.marks||{}; out.attendance=out.attendance||{}; out.certs=out.certs||[]; out.custom=out.custom||[]; out.reportPresets=out.reportPresets||[];
+  return out;
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(d) return normalizeDB(d);
+  }catch(e){console.warn('Data load failed',e);}
+  return blankDB();
+}
+let db=load();
+let lang=localStorage.getItem(LANG_KEY)||'en';
+const S={
+  view:'dashboard', editId:null,
+  stu:{q:'',cls:'',sec:'',status:''},
+  marksCtx:{cls:'VI',sec:'A',subj:''},
+  attCtx:{date:new Date().toISOString().slice(0,10),cls:'VI',sec:'A',tab:'daily'},
+  repCtx:{cls:'VI',sec:'A',id:'',tab:'sheet'},
+  cert:{id:'',purpose:''}, certType:'bonafide', regType:'adm'
+};
+
+/* ==================== HELPERS ==================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=(en,te)=>lang==='te'&&te?te:en;
+const today=()=>new Date().toISOString().slice(0,10);
+const num=v=>v===''||v==null||isNaN(+v)?0:+v;
+const classIdx=c=>CLASSES.indexOf(c);
+const sortStu=(a,b)=>classIdx(a.class)-classIdx(b.class)||String(a.section).localeCompare(String(b.section))||((+a.rollNo||9999)-(+b.rollNo||9999))||(a.name||'').localeCompare(b.name||'');
+const fmtDate=iso=>{if(!iso)return '—';const[y,m,d]=iso.split('-');return `${d}-${m}-${y}`;};
+const maskAadhaar=a=>a?'XXXX XXXX '+a.slice(-4):'—';
+const markKey=(cls,sec,subj)=>`${db.settings.academicYear}|${cls}|${sec}|${subj}`;
+const curSubj=()=>db.settings.subjects.includes(S.marksCtx.subj)?S.marksCtx.subj:db.settings.subjects[0];
+const studentsIn=(cls,sec)=>db.students.filter(s=>s.status==='Active'&&s.class===cls&&s.section===sec).sort(sortStu);
+
+function toast(msg,bad){
+  const t=$('#toast');t.textContent=msg;t.className='toast'+(bad?' bad':'');t.style.display='block';
+  clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2800);
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db)); if(typeof syncQueue==='function') syncQueue();}
+function downloadFile(name,text,mime){
+  if(window.ZPHS_NATIVE){ try{ ZPHS_NATIVE.saveFile(name,text); toast('Saved to Downloads: '+name); return; }catch(e){} }
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function opts(list,val,ph){
+  const v0=val==null?'':String(val);
+  let h=ph!==undefined?`<option value="">${esc(ph)}</option>`:'';
+  h+=list.map(x=>{const[v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}"${String(v)===v0?' selected':''}>${esc(l)}</option>`;}).join('');
+  return h;
+}
+function sel(label,handler,list,val,ph){
+  return `<div><label>${esc(label)}</label><select onchange="${handler}">${opts(list,val,ph)}</select></div>`;
+}
+function tableHTML(head,rows,foot){
+  return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${
+    rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${head.length}" class="empty">No records</td></tr>`
+  }</tbody>${foot?`<tfoot><tr>${foot.map(c=>`<td><b>${esc(c)}</b></td>`).join('')}</tr></tfoot>`:''}</table>`;
+}
+function gradeBadge(g){
+  const c=g==='-'?'':g==='E'?'bad':(g==='C'||g==='D')?'warn':'ok';
+  return `<span class="badge ${c}">${esc(g)}</span>`;
+}
+function missingFields(s){
+  const m=['name','dob','gender','class','section','fatherName','parentMobile','category'].filter(k=>!s[k]);
+  if(!s.aadhaar&&!s.apaar)m.push('aadhaar/apaar');
+  if(s.aadhaar&&!/^\d{12}$/.test(String(s.aadhaar)))m.push('aadhaar (stored '+String(s.aadhaar).length+' chars, needs 12 digits)');
+  if(s.apaar&&!/^\d{12}$/.test(String(s.apaar)))m.push('apaar (stored '+String(s.apaar).length+' chars, needs 12 digits)');
+  return m;
+}
+function computeAttendance(id){
+  let total=0,present=0;
+  Object.values(db.attendance).forEach(d=>{const v=d[id];if(v){total++;if(v==='P')present++;}});
+  return{total,present,pct:total?Math.round(present/total*100):null};
+}
+function strengthTable(){
+  const head=['Class',...SECTIONS,'Boys','Girls','Total'];
+  const rows=[], tot=Array(head.length-1).fill(0);
+  CLASSES.forEach(c=>{
+    const act=db.students.filter(s=>s.status==='Active'&&s.class===c);
+    const row=[c,...SECTIONS.map(sec=>act.filter(s=>s.section===sec).length),act.filter(s=>s.gender==='M').length,act.filter(s=>s.gender==='F').length,act.length];
+    row.slice(1).forEach((v,i)=>tot[i]+=v);
+    rows.push(row);
+  });
+  return{head,rows,foot:['Total',...tot]};
+}
+
+/* ==================== NAVIGATION & RENDER ==================== */
+function go(v){
+  if(v==='addStudent'){S.editId=null;v='studentForm';}
+  if(v!==S.view){S.hist=S.hist||[];S.hist.push(S.view);}
+  S.view=v;render();window.scrollTo(0,0);
+  const ax=document.querySelector('aside'); if(ax) ax.classList.remove('open');
+}
+function androidBackHandled(){ if(S.hist&&S.hist.length){ goBack(); return 1; } return 0; }
+function goBack(){
+  S.hist=S.hist||[];
+  const v=S.hist.length?S.hist.pop():'dashboard';
+  S.view=v;render();window.scrollTo(0,0);
+}
+function openStudent(id){S.hist=S.hist||[];if(S.view!=='studentForm')S.hist.push(S.view);S.editId=id;S.view='studentForm';render();}
+function ctxSet(name,key,val){
+  S[name][key]=val;
+  if(name==='repCtx'&&key!=='id'&&key!=='tab') S.repCtx.id='';
+  render();
+}
+function toggleLang(){lang=lang==='en'?'te':'en';localStorage.setItem(LANG_KEY,lang);render();}
+function printNow(){zphsPrint();}
+
+function renderNav(){
+  $('#brandName').textContent=db.settings.schoolName;
+  $('#nav').innerHTML=NAV.map(([h,items])=>`<h4>${esc(h)}</h4>`+items.map(([k,en,te,ic])=>{
+    const on=S.view===k||(S.view==='studentForm'&&k==='students');
+    return `<button class="nav${on?' on':''}" onclick="go('${k}')">${ic} ${esc(T(en,te))}</button>`;
+  }).join('')).join('');
+}
+function render(){
+  renderNav();
+  const views={dashboard:vDashboard,students:vStudents,studentForm:vStudentForm,tcRemoved:vTcRemoved,marks:vMarks,report:vReport,attendance:vAttendance,absentMsg:vAbsentMsg,lip:vLip,teachers:vTeachers,idCards:vIdCards,certs:vCerts,registers:vRegisters,udise:vUdise,settings:vSettings,customTabs:vCustomList,listBuilder:vListBuilder};
+  const fn=views[S.view]||vDashboard;
+  let title=TITLES[S.view]||TITLES.dashboard;
+  if(S.view==='studentForm') title=[S.editId?'Edit Student Profile':'New Student Profile','కొత్త విద్యార్థి'];
+  $('#main').innerHTML=`<header class="top"><button class="menu-btn no-print" type="button" onclick="document.querySelector('aside').classList.toggle('open')" aria-label="Menu">☰</button><div class="row">${S.hist&&S.hist.length?'<button class="btn ghost sm" onclick="goBack()" title="Back">← Back</button>':''}<h1>${esc(T(title[0],title[1]))}</h1></div>
+    <div class="row"><span class="muted">${esc(db.settings.academicYear)}</span>
+    <button class="btn ghost sm" onclick="toggleLang()">${lang==='en'?'తెలుగు':'English'}</button></div></header>
+    <div class="content">${fn()}</div>`;
+  if(S.view==='students') renderStuTable();
+}
+
+/* ==================== DASHBOARD ==================== */
+function vDashboard(){
+  const act=db.students.filter(s=>s.status==='Active');
+  const c=f=>act.filter(f).length;
+  const incomplete=act.filter(s=>missingFields(s).length).length;
+  const stats=[['Active Students',act.length],['Boys',c(s=>s.gender==='M')],['Girls',c(s=>s.gender==='F')],['SC / ST',c(s=>['SC','ST'].includes(s.category))],['CWSN',c(s=>s.cwsn==='Yes')],['BPL',c(s=>s.bpl==='Yes')],['Incomplete Profiles',incomplete]];
+  const t=strengthTable();
+  return `<div class="grid">${stats.map(([l,v])=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('')}</div>
+  <div class="card"><h2>${T('Class-wise Strength','తరగతి వారీ బలం')}</h2>${tableHTML(t.head,t.rows,t.foot)}</div>
+  <div class="card"><h2>${T('Quick Actions','త్వరిత చర్యలు')}</h2><div class="row">
+    <button class="btn" onclick="go('addStudent')">➕ Add Student</button>
+    <button class="btn acc" onclick="go('marks')">📝 Enter CCE Marks</button>
+    <button class="btn" onclick="go('attendance')">📋 Mark Attendance</button>
+    <button class="btn ghost" onclick="go('report')">📄 Progress Report</button>
+    <button class="btn ghost" onclick="go('certs')">🎓 Certificate</button>
+    <button class="btn ghost" onclick="go('udise')">⬆️ UDISE+ Export</button></div></div>`;
+}
+
+/* ==================== STUDENT PROFILES ==================== */
+function vStudents(){
+  return `${importPanelHTML()}<div class="card"><div class="row">
+    <div style="flex:1 1 240px"><label>Search name / admission no / Aadhaar / APAAR / mobile</label>
+      <input id="stuQ" value="${esc(S.stu.q)}" placeholder="Type to search…" oninput="S.stu.q=this.value;renderStuTable()"></div>
+    ${sel('Class','S.stu.cls=this.value;renderStuTable()',CLASSES,S.stu.cls,'All')}
+    ${sel('Section','S.stu.sec=this.value;renderStuTable()',SECTIONS,S.stu.sec,'All')}
+    ${sel('Status','S.stu.status=this.value;renderStuTable()',STATUSES,S.stu.status,'All')}
+    <button class="btn" onclick="go('addStudent')">+ Add Student</button>
+  </div></div><div class="card" id="stuTable" style="overflow:auto"></div>`;
+}
+function renderStuTable(){
+  const el=$('#stuTable'); if(!el) return;
+  const q=S.stu.q.trim().toLowerCase();
+  const list=db.students.filter(s=>(!S.stu.cls||s.class===S.stu.cls)&&(!S.stu.sec||s.section===S.stu.sec)&&(!S.stu.status||s.status===S.stu.status)&&(!q||[s.name,s.nameTe,s.admNo,s.aadhaar,s.apaar,s.pen,s.fatherName,s.motherName,s.parentMobile,s.nativeVillage].some(x=>String(x||'').toLowerCase().includes(q)))).sort(sortStu);
+  el.innerHTML=`<div class="muted" style="margin-bottom:8px">${list.length} of ${db.students.length} students</div>`+(list.length?
+    `<table><thead><tr><th>#</th><th>Adm No</th><th>Name</th><th>Class</th><th>Sex</th><th>Father</th><th>Mother</th><th>Cell no</th><th>Native village</th><th>Dist. (km)</th><th>Aadhaar</th><th>APAAR</th><th>Profile</th><th></th></tr></thead><tbody>${
+      list.map((s,i)=>{const m=missingFields(s).length;return `<tr>
+        <td>${i+1}</td><td>${esc(s.admNo)}</td>
+        <td><b>${esc(s.name)}</b><br><small class="muted">${esc(s.nameTe||'')}</small></td>
+        <td>${esc(s.class)}-${esc(s.section)}</td><td>${esc(s.gender||'')}</td>
+        <td>${esc(s.fatherName)}</td><td>${esc(s.motherName||'')}</td><td>${esc(s.parentMobile||s.mobile||'')}</td><td>${esc(s.nativeVillage||'')}</td><td>${esc(s.distanceToSchool||'')}</td><td>${maskAadhaar(s.aadhaar)}</td>
+        <td style="white-space:nowrap">${s.apaar?esc(s.apaar):'<span class="muted">—</span>'}</td>
+        <td>${m?`<span class="badge warn">${m} missing</span>`:'<span class="badge ok">Complete</span>'}</td>
+        <td style="white-space:nowrap"><button class="btn sm" onclick="openStudent('${s.id}')">Edit</button> <button class="btn sm danger" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`;}).join('')
+    }</tbody></table>`:`<div class="empty">No students match. Click “Add Student” to begin.</div>`);
+}
+function fieldHTML([key,label,type,ex],v){
+  const val=v[key]??'';
+  let inp;
+  if(key==='class') inp=`<select name="class" onchange="stuClassChanged(this.form)">${opts(ex,val,'— select —')}</select>`;
+  else if(key==='section') inp=`<select name="section" onchange="stuSecChanged(this.form)">${opts(secOpts(v.class||'VI'),val,'— select —')}</select>`;
+  else if(type==='select') inp=`<select name="${key}">${opts(ex,val,'— select —')}</select>`;
+  else if(type==='textarea') inp=`<textarea name="${key}" rows="2">${esc(val)}</textarea>`;
+  else inp=`<input type="${type}" name="${key}" value="${esc(val)}">`;
+  return `<div><label>${esc(label)}</label>${inp}</div>`;
+}
+function vStudentForm(){
+  const s=S.editId?db.students.find(x=>x.id===S.editId):null;
+  if(S.editId&&!s) S.editId=null;
+  const v=s||{class:'VI',section:'A',status:'Active',medium:'Telugu',admissionDate:today()};
+  const miss=s?missingFields(s).length:0;
+  return `<form id="stuForm" onsubmit="saveStudent(event)" novalidate>
+    <div id="formErr"></div>
+    ${s?`<div class="muted" style="margin-bottom:12px">Admission No: <b>${esc(s.admNo)}</b> · ${miss?`<span class="badge warn">${miss} field(s) missing</span>`:'<span class="badge ok">Profile complete</span>'}</div>`:'<div class="muted" style="margin-bottom:12px">Type the Admission No exactly as in the admission register (leave blank if not known). Fields marked * are required.</div>'}
+    ${PROFILE.map(sec=>`<div class="card"><h2>${esc(sec.title)}</h2><div class="fields">${sec.fields.map(f=>fieldHTML(f,v)).join('')}</div></div>`).join('')}
+    <div class="row">
+      <button class="btn" type="submit">💾 Save Profile</button>
+      <button class="btn ghost" type="button" onclick="go('students')">Cancel</button>
+      ${s?`<button class="btn danger" type="button" onclick="deleteStudent('${s.id}')">Delete Student</button>`:''}
+    </div></form>`;
+}
+function saveStudent(e){
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target).entries());
+  for(const k in f) if(typeof f[k]==='string') f[k]=f[k].trim();
+  f.ifsc=(f.ifsc||'').toUpperCase();
+  f.admNo=(f.admNo||'').trim();
+  const errs=[];
+  if(f.admNo && db.students.some(x=>x.admNo===f.admNo && x.id!==S.editId)) errs.push(`Admission No ${f.admNo} is already used by another student`);
+  if(!f.name) errs.push('Student name is required');
+  if(!f.dob) errs.push('Date of birth is required');
+  if(!f.gender) errs.push('Gender is required');
+  if(!f.class) errs.push('Class is required');
+  if(!f.section) errs.push('Section is required');
+  if(!f.category) errs.push('Social category is required');
+  if(!f.fatherName) errs.push('Father name is required');
+  if(!/^\d{10}$/.test(f.parentMobile||'')) errs.push('Parent mobile must be exactly 10 digits');
+  if(f.mobile && !/^\d{10}$/.test(f.mobile)) errs.push('Student mobile must be 10 digits');
+  if(f.aadhaar && !/^\d{12}$/.test(f.aadhaar)) errs.push('Aadhaar must be exactly 12 digits');
+  if(f.apaar && !/^\d{12}$/.test(f.apaar)) errs.push('APAAR ID must be exactly 12 digits');
+  if(f.pincode && !/^\d{6}$/.test(f.pincode)) errs.push('Pincode must be 6 digits');
+  if(f.ifsc && !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(f.ifsc)) errs.push('IFSC format is invalid (example: SBIN0001234)');
+  ['aadhaar','apaar','pen'].forEach(k=>{
+    if(!f[k]) return;
+    const d=db.students.find(s=>s[k]===f[k]&&s.id!==S.editId);
+    if(d) errs.push(`${k.toUpperCase()} ${f[k]} is already used by ${d.name} (${d.admNo})`);
+  });
+  if(errs.length){
+    $('#formErr').innerHTML=`<div class="errbox"><b>Please correct the following:</b><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+    window.scrollTo(0,0);toast(errs[0],true);return false;
+  }
+  if(S.editId){
+    const s=db.students.find(x=>x.id===S.editId);
+    Object.assign(s,f);
+    toast('Profile updated');
+  }else{
+    db.seq.adm++;
+    const yr=new Date().getFullYear();
+    const rec={id:'st'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+      admNo:'',createdOn:today(),...f};
+    db.students.push(rec);
+    toast(`Student admitted: ${rec.admNo}`);
+  }
+  save();
+  S.editId=null;S.view='students';render();
+  return false;
+}
+function deleteStudent(id){
+  const s=db.students.find(x=>x.id===id); if(!s) return;
+  if(!confirm(`Delete ${s.name} (${s.admNo})?\nTheir marks and attendance will also be removed. Certificate history is kept.`)) return;
+  db.tombs=db.tombs||{}; db.tombs[id]=new Date().toISOString();
+  db.students=db.students.filter(x=>x.id!==id);
+  Object.values(db.marks).forEach(m=>delete m[id]);
+  Object.values(db.attendance).forEach(d=>delete d[id]);
+  save();S.editId=null;toast('Student deleted');go('students');
+}
+
+/* ==================== CCE MARKS ENTRY ==================== */
+/* Source: SCERT CCE Register (VI–X) and "Maintenance of Grading Register" instructions.
+   FA1–FA4: tools 1–3 are each conducted out of 5; tool 4 (slip test) is conducted out of 20 and reduced to 5.
+            FA = sum of the four reduced tools = 20.
+   SA1    : average of FA1 & FA2 (20) + SA exam (80) = 100.
+   SA2    : annual = average of FA1–FA4 (20) + SA2 exam (80) = 100.
+   Co-curricular: 4 activities, 50 marks each, recorded under SA1 and SA2. */
+const ASSESS=['FA1','FA2','FA3','FA4','SA1','SA2'];
+const TOOLS=['T1','T2','T3','T4'];
+const CO_N=4, CO_KEY='__CO__';
+const GRADE_STD=[[91,'A1',10],[81,'A2',9],[71,'B1',8],[61,'B2',7],[51,'C1',6],[41,'C2',5],[35,'D',4],[0,'E',3]];
+const GRADE_L2=[[91,'A1',10],[80,'A2',9],[68,'B1',8],[56,'B2',7],[44,'C1',6],[32,'C2',5],[20,'D',4],[0,'E',3]];
+const GRADE_FA5=[[4.5,'A1'],[4,'A2'],[3.5,'B1'],[3,'B2'],[2.5,'C1'],[2,'C2'],[1.5,'D']];
+const GRADE_FA20=[[18.5,'A1'],[16.5,'A2'],[14.5,'B1'],[12.5,'B2'],[10.5,'C1'],[8.5,'C2'],[7,'D']];
+const GRADE_ORDER=['A1','A2','B1','B2','C1','C2','D','E'];
+const isHindi=subj=>/hindi/i.test(subj);
+const isPBS=(subj,cls)=>/science/i.test(subj)&&['VIII','IX','X'].includes(cls);
+/* Summative grades on a percentage. Hindi (second language) uses its own band table. */
+function gradeSA(pct,hindi){
+  for(const [min,g,gp] of (hindi?GRADE_L2:GRADE_STD)) if(pct>=min-1e-9) return {g,gp};
+  return {g:'E',gp:3};
+}
+function gradeFor(value,max,hindi){
+  if(value===null||value===undefined||!max) return {g:'-',gp:''};
+  return gradeSA(value/max*100,hindi);
+}
+/* Formative grades use the value tables printed in the register (5-mark and 20-mark columns). */
+function gradeFA(v,max){
+  if(v===null||v===undefined) return '-';
+  const t=max===5?GRADE_FA5:GRADE_FA20;
+  for(const [m,g] of t) if(v>=m-1e-9) return g;
+  return 'E';
+}
+/* Maximum for a storage key: FA tool (FAn_Tk), SA exam (SAn_E), Science VIII–X parts (SAn_P/B/F), co-curricular (SAn_Cj). */
+function maxFor(key){
+  const m=db.settings.maxMarks, part=key.split('_')[1];
+  if(/^T\d$/.test(part)) return m[part];
+  if(part==='E') return m.EXAM;
+  if(part==='P') return m.PHY;
+  if(part==='B') return m.BIO;
+  if(part==='F') return m.SFA;
+  if(/^C\d$/.test(part)) return m.CO;
+  return 0;
+}
+function calcRow(subj,cls,r){
+  const m=db.settings.maxMarks, hindi=isHindi(subj), pbs=isPBS(subj,cls);
+  const v=k=>(r[k]===undefined||r[k]===null||r[k]==='')?null:+r[k];
+  const fa={}; let anyRaw=false;
+  ['FA1','FA2','FA3','FA4'].forEach(f=>{
+    const tools={}; let sum=0, n=0;
+    TOOLS.forEach(t=>{
+      const raw=v(f+'_'+t);
+      const red=raw===null?null:+(raw*5/m[t]).toFixed(2);
+      tools[t]={raw,red};
+      if(raw!==null){anyRaw=true; sum+=red; n++;}
+    });
+    const total=n===4?+sum.toFixed(2):null;
+    fa[f]={tools,total,grade:total===null?'-':gradeFA(total,20)};
+  });
+  const avgOf=ks=>{const vs=ks.map(k=>fa[k].total); return vs.every(x=>x!==null)?+(vs.reduce((a,b)=>a+b,0)/vs.length).toFixed(2):null;};
+  const sa=(n,faKeys)=>{
+    const avg=avgOf(faKeys);
+    let exam=null, examMax=m.EXAM, parts=null;
+    if(pbs){
+      const P=v(n+'_P'), B=v(n+'_B'), F=v(n+'_F');
+      if(P!==null||B!==null||F!==null){ exam=(P||0)+(B||0)+(F||0); parts={P,B,F}; if(exam!==null) anyRaw=true; }
+      examMax=m.PHY+m.BIO+m.SFA;
+    }else{
+      exam=v(n+'_E');
+      if(exam!==null) anyRaw=true;
+    }
+    const exam80=exam===null?null:+(exam*m.EXAM/examMax).toFixed(2);
+    const total=(avg===null||exam80===null)?null:+(avg+exam80).toFixed(2);
+    return{avg,exam,exam80,total,parts,grade:total===null?{g:'-',gp:''}:gradeSA(total,hindi)};
+  };
+  const sa1=sa('SA1',['FA1','FA2']), sa2=sa('SA2',['FA1','FA2','FA3','FA4']);
+  return{kind:pbs?'pbs':'std',has:anyRaw,fa,sa1,sa2,total:sa2.total,gTot:sa2.grade};
+}
+/* Co-curricular activities (4 per summative assessment, 50 marks each). */
+function calcCo(r){
+  const out={};
+  ['SA1','SA2'].forEach(n=>{for(let j=1;j<=CO_N;j++){
+    const k=n+'_C'+j, raw=(r[k]===undefined||r[k]==='')?null:+r[k];
+    out[k]={raw,grade:raw===null?{g:'-'}:gradeFor(raw,db.settings.maxMarks.CO,false)};
+  }});
+  return out;
+}
+const fmtCell=(has,v)=>(has&&v!==null&&v!==undefined)?v:'-';
+const fmtV=v=>(v===null||v===undefined)?'-':v;
+function setMark(id,key,el,subj){
+  const c=S.marksCtx; subj=subj||curSubj();
+  const max=maxFor(key), raw=el.value.trim();
+  const bad=raw!==''&&(isNaN(+raw)||+raw<0||+raw>max);
+  el.classList.toggle('bad',bad);
+  if(bad){ toast(`Enter a value from 0 to ${max} in this box`,true); return; }
+  const mk=markKey(c.cls,c.sec,subj);
+  db.marks[mk]=db.marks[mk]||{};
+  const rec=db.marks[mk][id]=db.marks[mk][id]||{};
+  if(raw==='') delete rec[key]; else rec[key]=+raw;
+  save(); refreshRow(id,subj);
+}
+function refreshRow(id,subj){
+  const c=S.marksCtx, m=db.settings.maxMarks;
+  const put=(k,html)=>{const e=document.querySelector(`[data-c="${id}:${k}"]`); if(e) e.innerHTML=html;};
+  if(subj===CO_KEY){
+    const r=(db.marks[markKey(c.cls,c.sec,CO_KEY)]||{})[id]||{}, co=calcCo(r);
+    Object.keys(co).forEach(k=>put(k+'_g',gradeBadge(co[k].grade.g)));
+    return;
+  }
+  const r=(db.marks[markKey(c.cls,c.sec,subj)]||{})[id]||{};
+  const x=calcRow(subj,c.cls,r);
+  ['FA1','FA2','FA3','FA4'].forEach(f=>{
+    TOOLS.forEach(t=>put(`${f}_${t}_red`,fmtV(x.fa[f].tools[t].red)));
+    put(`${f}_fa`,fmtV(x.fa[f].total)); put(`${f}_g`,gradeBadge(x.fa[f].grade));
+  });
+  [['SA1',x.sa1],['SA2',x.sa2]].forEach(([n,q])=>{
+    put(`${n}_avg`,fmtV(q.avg)); put(`${n}_exam80`,fmtV(q.exam80));
+    put(`${n}_tot`,fmtV(q.total)); put(`${n}_g`,gradeBadge(q.grade.g));
+  });
+}
+function vMarks(){
+  const c=S.marksCtx, subj=curSubj(), st=db.settings;
+  const list=studentsIn(c.cls,c.sec), data=db.marks[markKey(c.cls,c.sec,subj)]||{}, cod=db.marks[markKey(c.cls,c.sec,CO_KEY)]||{};
+  const view=c.assess||'FA1', isSA=view.startsWith('SA'), pbs=isPBS(subj,c.cls), mx=st.maxMarks;
+  const inp=(s,key,val,sj)=>`<td><input type="number" min="0" max="${maxFor(key)}" step="0.5" value="${val===undefined||val===null?'':val}" oninput="setMark('${s.id}','${key}',this${sj?`,'${sj}'`:''})"></td>`;
+  const cell=(s,k,html)=>`<td class="num" data-c="${s.id}:${k}">${html}</td>`;
+  const gcell=(s,k)=>`<td data-c="${s.id}:${k}">${gradeBadge('-')}</td>`;
+  const sum=`<option></option>`;
+  let head, rows;
+  if(!isSA){
+    head=['T1 /5','T2 /5','T3 /5','T4 /20 (slip test)','T1 /5','T2 /5','T3 /5','T4 /5','FA total /20','Grade'];
+    rows=list.map((s,i)=>{
+      const r=data[s.id]||{}, x=calcRow(subj,c.cls,r), f=x.fa[view];
+      return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.admNo||'')}</td><td>${esc(s.name)}</td>${assessAttCell(s,view)}
+        ${TOOLS.map(t=>inp(s,`${view}_${t}`,r[`${view}_${t}`])).join('')}
+        ${TOOLS.map(t=>cell(s,`${view}_${t}_red`,fmtV(f.tools[t].red))).join('')}
+        ${cell(s,`${view}_fa`,fmtV(f.total))}<td data-c="${s.id}:${view}_g">${gradeBadge(f.grade)}</td></tr>`;
+    }).join('');
+  }else{
+    const n=view, faKeys=n==='SA1'?'FA1 & FA2':'FA1–FA4';
+    head=[`Avg of ${faKeys} /20`, ...(pbs?[`Physics /${mx.PHY}`,`Biology /${mx.BIO}`,`Science FA /${mx.SFA}`,`Exam /80 (auto)`]:[`Exam /${mx.EXAM}`]), `Total /100${n==='SA2'?' (Annual)':''}`, 'Grade'];
+    rows=list.map((s,i)=>{
+      const r=data[s.id]||{}, x=calcRow(subj,c.cls,r), q=n==='SA1'?x.sa1:x.sa2;
+      return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.admNo||'')}</td><td>${esc(s.name)}</td>${assessAttCell(s,n)}
+        ${cell(s,`${n}_avg`,fmtV(q.avg))}
+        ${pbs?`${inp(s,`${n}_P`,r[`${n}_P`])}${inp(s,`${n}_B`,r[`${n}_B`])}${inp(s,`${n}_F`,r[`${n}_F`])}${cell(s,`${n}_exam80`,fmtV(q.exam80))}`
+             :inp(s,`${n}_E`,r[`${n}_E`])}
+        ${cell(s,`${n}_tot`,fmtV(q.total))}<td data-c="${s.id}:${n}_g">${gradeBadge(q.grade.g)}</td></tr>`;
+    }).join('');
+  }
+  const hdr=['Roll','Adm No','Name',`Attendance (${assessMonthsOf(view).map(m=>MONTH_NAMES[+m-1].slice(0,3)).join(', ')})`,...head].map(h=>`<th>${esc(h)}</th>`).join('');
+  const emptyRow=`<tr><td colspan="${4+head.length}" class="empty">No active students in ${esc(c.cls)}-${esc(c.sec)}. Add students first.</td></tr>`;
+  let co='';
+  if(isSA){
+    const n=view;
+    const coRows=list.map((s,i)=>{
+      const r=cod[s.id]||{}, cc=calcCo(r);
+      return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.admNo||'')}</td><td>${esc(s.name)}</td>
+        ${[1,2,3,4].map(j=>inp(s,`${n}_C${j}`,r[`${n}_C${j}`],CO_KEY)+`<td data-c="${s.id}:${n}_C${j}_g">${gradeBadge(cc[`${n}_C${j}`].grade.g)}</td>`).join('')}</tr>`;
+    }).join('');
+    co=`<div class="card" style="overflow:auto"><h2>Co-curricular — ${esc(n)} (4 activities × ${mx.CO} marks)</h2>
+      <table><thead><tr><th>Roll</th><th>Adm No</th><th>Name</th>${[1,2,3,4].map(j=>`<th>Activity ${j} /${mx.CO}</th><th>Grade</th>`).join('')}</tr></thead>
+      <tbody>${coRows||emptyRow}</tbody></table></div>`;
+  }
+  const am=assessMonthsOf(view), miss=[...new Set(list.flatMap(s=>assessAtt(s.id,view).missing))];
+  const monthTicks=academicMonths().map(m=>{const mm=m.slice(5); return `<label style="display:inline-flex;gap:4px;margin-right:12px"><input type="checkbox" ${am.includes(mm)?'checked':''} onchange="setAssessMonth('${view}','${mm}',this.checked)"> ${MONTH_NAMES[+mm-1]}</label>`;}).join('');
+  const attCard=`<div class="card no-print"><h2>Attendance months for ${esc(view)}</h2>
+      <p class="muted">Tick the months whose attendance is counted in this ${isSA?'exam':'FA'} column.</p>
+      <div style="margin-top:6px">${monthTicks}</div>
+      ${miss.length?`<p class="badge warn" style="margin-top:8px">Working days not entered for: ${miss.map(monthLabel).map(esc).join(', ')} (Attendance → Month-wise)</p>`:''}</div>`;
+  return attCard+`<div class="card"><div class="row">
+      ${sel('Class',"ctxSet('marksCtx','cls',this.value)",CLASSES,c.cls)}
+      ${sel('Section',"ctxSet('marksCtx','sec',this.value)",SECTIONS,c.sec)}
+      ${sel('Subject',"ctxSet('marksCtx','subj',this.value)",st.subjects,subj)}
+      ${sel('Assessment',"ctxSet('marksCtx','assess',this.value)",ASSESS,view)}
+      <span class="muted">Year ${esc(st.academicYear)} · Autosaves on entry</span>
+    </div>
+    <p class="muted" style="margin-top:10px">${isSA
+      ? 'SA1 = average of FA1 &amp; FA2 + exam (80). SA2 (annual) = average of FA1–FA4 + exam (80). Total = /100.'
+      : 'Tools 1–3 are each out of 5. Tool 4 (slip test) is out of 20 and reduced to 5. FA total = the four tools = /20.'}
+      ${pbs?' Science VIII–X exam = Physics + Biology + Science FA (100), scaled to 80.':''}</p></div>
+  <div class="card" id="printArea" style="overflow:auto">
+    <div class="row no-print" style="margin-bottom:8px"><button class="btn ghost sm" onclick="printNow()">🖨 Print</button><button class="btn ghost sm" onclick="printNow()">Save as PDF (Print → Save as PDF)</button><button class="btn ghost sm" onclick="exportMarksCSV()">Export to Excel (CSV)</button></div>
+    <h2 style="text-align:center;margin:4px 0">${esc(st.schoolName)} · ${esc(view)} · ${esc(subj)} · Class ${esc(c.cls)}-${esc(c.sec)}</h2>
+    <table id="marksTable"><thead><tr>${hdr}</tr></thead><tbody>${rows||emptyRow}</tbody></table></div>
+  ${co}`;
+}
+
+/* Export the marks sheet on screen to CSV (opens in Excel). Reads the table as displayed. */
+function exportMarksCSV(){
+  const t=document.getElementById('marksTable'); if(!t) return;
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const lines=[...t.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>{
+    const inp=td.querySelector('input'); return q(inp?inp.value:td.textContent.trim());
+  }).join(','));
+  const c=S.marksCtx, subj=curSubj();
+  downloadFile(`Marks_${c.cls}-${c.sec}_${subj}_${c.assess||'FA1'}.csv`,'\uFEFF'+lines.join('\r\n'),'text/csv');
+}
+
+/* ==================== PROGRESS REPORT & CLASS SUMMARY ==================== */
+function marksOf(s,subj){return (db.marks[markKey(s.class,s.section,subj)]||{})[s.id]||{};}
+function coOf(s){return (db.marks[markKey(s.class,s.section,CO_KEY)]||{})[s.id]||{};}
+/* Annual overall: sum of annual subject totals ÷ (100 × subjects entered). */
+function overallOf(s){
+  let tot=0,n=0;
+  db.settings.subjects.forEach(subj=>{
+    const x=calcRow(subj,s.class,marksOf(s,subj));
+    if(x.total===null) return;
+    n++; tot+=x.total;
+  });
+  const max=n*100, pct=max?tot/max*100:0;
+  return{any:n>0,tot:+tot.toFixed(1),max,pct:+pct.toFixed(1),grade:n?gradeSA(pct,false).g:'-'};
+}
+function marksheetHTML(s){
+  const st=db.settings, mx=st.maxMarks, co=calcCo(coOf(s));
+  const rows=st.subjects.map(subj=>{
+    const x=calcRow(subj,s.class,marksOf(s,subj));
+    if(!x.has) return `<tr><td>${esc(subj)}</td><td colspan="7" class="muted">Not entered</td></tr>`;
+    return `<tr><td>${esc(subj)}</td>
+      ${['FA1','FA2','FA3','FA4'].map(f=>`<td class="num">${fmtV(x.fa[f].total)}</td>`).join('')}
+      <td class="num">${fmtV(x.sa1.total)}</td>
+      <td class="num"><b>${fmtV(x.sa2.total)}</b></td>
+      <td>${gradeBadge(x.gTot.g)}</td></tr>`;
+  }).join('');
+  const ov=overallOf(s), at=computeAttendance(s.id);
+  const coRows=[1,2,3,4].map(j=>`<tr><td>Activity ${j}</td>
+      <td class="num">${fmtV(co['SA1_C'+j].raw)}</td><td>${gradeBadge(co['SA1_C'+j].grade.g)}</td>
+      <td class="num">${fmtV(co['SA2_C'+j].raw)}</td><td>${gradeBadge(co['SA2_C'+j].grade.g)}</td></tr>`).join('');
+  return `<div class="card" id="printArea">
+    <div style="text-align:center"><b>${esc(st.schoolName)}</b> · ${esc(st.district)}<br><span class="muted">Progress Report · Academic Year ${esc(st.academicYear)}</span></div>
+    <div class="fields" style="margin:12px 0">
+      <div><span class="muted">Name</span><br><b>${esc(s.name)}</b></div>
+      <div><span class="muted">Admission No</span><br><b>${esc(s.admNo||'—')}</b></div>
+      <div><span class="muted">Class / Section</span><br><b>${esc(s.class)} - ${esc(s.section)}</b></div>
+      <div><span class="muted">Roll No</span><br><b>${esc(s.rollNo||'—')}</b></div>
+      <div><span class="muted">Father</span><br><b>${esc(s.fatherName||'—')}</b></div>
+      <div><span class="muted">Mother</span><br><b>${esc(s.motherName||'—')}</b></div>
+    </div>
+    <div style="overflow:auto"><table><thead><tr><th>Subject</th><th>FA1 /20</th><th>FA2 /20</th><th>FA3 /20</th><th>FA4 /20</th><th>SA1 /100</th><th>SA2 Annual /100</th><th>Grade</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="8" class="empty">No marks entered</td></tr>'}</tbody></table></div>
+    <h3 style="margin-top:14px">Co-curricular (4 activities × ${mx.CO})</h3>
+    <table><thead><tr><th>Activity</th><th>SA1 /${mx.CO}</th><th>Grade</th><th>SA2 /${mx.CO}</th><th>Grade</th></tr></thead><tbody>${coRows}</tbody></table>
+    <div class="row" style="margin-top:14px">
+      <span>Annual overall: <b>${ov.any?ov.tot+' / '+ov.max+' ('+ov.pct+'%)':'—'}</b></span>
+      <span>Grade: ${gradeBadge(ov.grade)}</span>
+      <span>Attendance: <b>${at.pct===null?'—':at.pct+'%'}</b></span>
+    </div>
+    <p class="muted" style="margin-top:12px">Grades (summative): A1 91–100 · A2 81–90 · B1 71–80 · B2 61–70 · C1 51–60 · C2 41–50 · D 35–40 · E 0–34. Second language (Hindi) uses its own bands. FA grades are on the register value scale.</p>
+    <div class="row" style="margin-top:18px"><span>Class Teacher ____________</span><span style="margin-left:auto">Head Master ____________</span></div>
+  </div>`;
+}
+function classSummaryHTML(){
+  const c=S.repCtx, list=studentsIn(c.cls,c.sec), subs=db.settings.subjects;
+  const rows=list.map((s,i)=>{
+    const tds=subs.map(subj=>{const x=calcRow(subj,s.class,marksOf(s,subj));return `<td class="num">${x.total===null?'-':x.total} ${gradeBadge(x.gTot.g)}</td>`;}).join('');
+    const ov=overallOf(s);
+    return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.name)}</td>${tds}<td class="num">${ov.any?ov.pct+'%':'-'}</td><td>${gradeBadge(ov.grade)}</td></tr>`;
+  }).join('');
+  const dist=subs.map(subj=>{
+    const cnt=Object.fromEntries(GRADE_ORDER.map(g=>[g,0]));
+    list.forEach(s=>{const x=calcRow(subj,s.class,marksOf(s,subj)); if(x.total!==null&&cnt[x.gTot.g]!==undefined) cnt[x.gTot.g]++;});
+    return `<tr><td>${esc(subj)}</td>${GRADE_ORDER.map(g=>`<td class="num">${cnt[g]}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="card" style="overflow:auto"><h2>Class ${esc(c.cls)}-${esc(c.sec)} · Annual results</h2>
+    <table><thead><tr><th>Roll</th><th>Name</th>${subs.map(x=>`<th>${esc(x)}</th>`).join('')}<th>Overall %</th><th>Grade</th></tr></thead>
+    <tbody>${rows||`<tr><td colspan="${subs.length+4}" class="empty">No active students</td></tr>`}</tbody></table></div>
+    <div class="card" style="overflow:auto"><h2>Grade distribution (subject-wise count)</h2>
+    <table><thead><tr><th>Subject</th>${GRADE_ORDER.map(g=>`<th>${g}</th>`).join('')}</tr></thead><tbody>${dist}</tbody></table></div>`;
+}
+function vReport(){
+  const c=S.repCtx, list=studentsIn(c.cls,c.sec);
+  const tabBtn=(t,l)=>`<button class="btn sm ${c.tab===t?'acc':'ghost'}" onclick="ctxSet('repCtx','tab','${t}')">${l}</button>`;
+  const top=`<div class="card"><div class="row">
+      ${sel('Class',"ctxSet('repCtx','cls',this.value)",CLASSES,c.cls)}
+      ${sel('Section',"ctxSet('repCtx','sec',this.value)",SECTIONS,c.sec)}
+      ${c.tab==='sheet'?`<div><label>Student</label><select onchange="ctxSet('repCtx','id',this.value)">${opts(list.map(s=>[s.id,`${s.rollNo||''} ${s.name} (${s.admNo||'no adm'})`]),c.id,'— select student —')}</select></div>`:''}
+      <div class="row">${tabBtn('sheet','Progress card')}${tabBtn('summary','Class summary')}</div>
+      ${c.tab==='sheet'&&c.id?'<button class="btn ghost sm" onclick="printNow()">🖨 Print</button>':''}
+    </div></div>`;
+  if(c.tab==='summary') return top+classSummaryHTML();
+  const s=list.find(x=>x.id===c.id);
+  if(!s) return top+`<div class="card empty">Select a class, section and student to view the progress card.</div>`;
+  return top+marksheetHTML(s);
+}
+
+
+/* ==================== ATTENDANCE ==================== */
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+/* Academic months June → April of the academic year, e.g. 2026-27 → 2026-06 … 2027-04 */
+function academicMonths(){
+  const y=parseInt(String(db.settings.academicYear).slice(0,4),10)||new Date().getFullYear();
+  const out=[];
+  for(let i=0;i<11;i++){
+    const mi=(5+i)%12, yy=y+((5+i)>=12?1:0);
+    out.push(`${yy}-${String(mi+1).padStart(2,'0')}`);
+  }
+  return out;
+}
+const monthLabel=ym=>`${MONTH_NAMES[+ym.slice(5)-1]} ${ym.slice(0,4)}`;
+function monthPresent(id,ym){
+  let n=0; Object.keys(db.attendance).forEach(d=>{if(d.startsWith(ym)&&db.attendance[d][id]==='P')n++;});
+  return n;
+}
+function monthPercent(id,ym){
+  const wd=(db.workDays||{})[ym];
+  if(!wd) return null;
+  return Math.min(100,Math.round(monthPresent(id,ym)/wd*100));
+}
+function setWorkDays(ym,v){
+  db.workDays=db.workDays||{};
+  const n=parseInt(v,10);
+  if(v===''||isNaN(n)){delete db.workDays[ym];}
+  else if(n<0||n>31){toast('Working days must be 0–31',true);return;}
+  else db.workDays[ym]=n;
+  save(); render();
+}
+function markAtt(id,k){
+  const d=S.attCtx.date;
+  db.attendance[d]=db.attendance[d]||{};
+  if(db.attendance[d][id]===k) delete db.attendance[d][id]; else db.attendance[d][id]=k;
+  save(); render();
+}
+function markAllPresent(){
+  const c=S.attCtx, d=c.date;
+  db.attendance[d]=db.attendance[d]||{};
+  studentsIn(c.cls,c.sec).forEach(s=>db.attendance[d][s.id]='P');
+  save(); render(); toast('All marked present');
+}
+function vAttendance(){
+  const c=S.attCtx, tab=c.tab||'daily';
+  const tabs=`<div class="row" style="margin-bottom:12px"><button class="btn sm ${tab==='daily'?'acc':'ghost'}" onclick="ctxSet('attCtx','tab','daily')">Day-wise attendance</button>
+    <button class="btn sm ${tab==='monthly'?'acc':'ghost'}" onclick="ctxSet('attCtx','tab','monthly')">Month-wise attendance</button></div>`;
+  return tabs+(tab==='monthly'?vAttMonthly():vAttDaily());
+}
+function vAttDaily(){
+  const c=S.attCtx, list=studentsIn(c.cls,c.sec), day=db.attendance[c.date]||{};
+  let p=0,a=0;
+  const rows=list.map((s,i)=>{
+    const v=day[s.id]||''; if(v==='P')p++; else if(v==='A')a++;
+    return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.admNo||'')}</td><td>${esc(s.name)}</td>
+      <td><button class="btn sm ${v==='P'?'acc':'ghost'}" onclick="markAtt('${s.id}','P')">P · Present</button>
+      <button class="btn sm ${v==='A'?'danger':'ghost'}" onclick="markAtt('${s.id}','A')">A · Absent</button></td></tr>`;
+  }).join('');
+  return `<div class="card"><div class="row">
+      <div><label>Date</label><input type="date" value="${esc(c.date)}" onchange="ctxSet('attCtx','date',this.value)"></div>
+      ${sel('Class',"ctxSet('attCtx','cls',this.value)",CLASSES,c.cls)}
+      ${sel('Section',"ctxSet('attCtx','sec',this.value)",SECTIONS,c.sec)}
+      <span class="badge ok">Present ${p}</span><span class="badge bad">Absent ${a}</span><span class="badge">Not marked ${list.length-p-a}</span>
+      <button class="btn ghost sm" onclick="markAllPresent()">Mark all present</button>
+    </div><p class="muted" style="margin-top:8px">Tap again to clear a mark. Month-wise sheet updates automatically.</p></div>
+  <div class="card" style="overflow:auto"><table><thead><tr><th>Roll</th><th>Adm No</th><th>Name</th><th>Attendance — ${esc(fmtDate(c.date))}</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="4" class="empty">No active students in this class</td></tr>'}</tbody></table></div>`;
+}
+function vAttMonthly(){
+  const c=S.attCtx, list=studentsIn(c.cls,c.sec), months=academicMonths();
+  const wdRow=months.map(m=>{
+    const wd=(db.workDays||{})[m];
+    return `<td><input type="number" min="0" max="31" style="width:70px" value="${wd===undefined?'':wd}" onchange="setWorkDays('${m}',this.value)"></td>`;
+  }).join('');
+  const rows=list.map((s,i)=>{
+    let ty=0,tw=0;
+    const cells=months.map(m=>{
+      const p=monthPresent(s.id,m), pc=monthPercent(s.id,m), wd=(db.workDays||{})[m];
+      if(wd){ty+=p;tw+=wd;}
+      return `<td class="num">${pc===null?`<span class="muted">${p} P</span>`:`${p}/${wd} <b>${pc}%</b>`}</td>`;
+    }).join('');
+    const yp=tw?Math.round(ty/tw*100)+'%':'—';
+    return `<tr><td>${s.rollNo||i+1}</td><td>${esc(s.admNo||'')}</td><td>${esc(s.name)}</td>${cells}<td class="num"><b>${yp}</b></td></tr>`;
+  }).join('');
+  const heads=months.map(m=>`<th>${esc(monthLabel(m))}</th>`).join('');
+  return `<div class="card"><div class="row">
+      ${sel('Class',"ctxSet('attCtx','cls',this.value)",CLASSES,c.cls)}
+      ${sel('Section',"ctxSet('attCtx','sec',this.value)",SECTIONS,c.sec)}
+      <span class="muted">Type the working days under each month. Percentage = present days ÷ working days, from the day-wise entries.</span>
+    </div></div>
+  <div class="card" style="overflow:auto"><table><thead>
+      <tr><th>Roll</th><th>Adm No</th><th>Name</th>${heads}<th>Year %</th></tr>
+      <tr><th colspan="3" style="text-align:right">Working days →</th>${wdRow}<th></th></tr>
+    </thead><tbody>${rows||'<tr><td colspan="'+(months.length+4)+'" class="empty">No active students in this class</td></tr>'}</tbody></table></div>`;
+}
+
+
+/* Months used for each FA/SA attendance column. Stored as 'MM' strings in db.settings.assessMonths.
+   Defaults can be changed on the marks screen by ticking months. */
+const DEFAULT_ASSESS_MONTHS={FA1:['06','07'],FA2:['08','09'],SA1:['06','07','08','09'],FA3:['10','11'],FA4:['12','01'],SA2:['06','07','08','09','10','11','12','01','02','03','04']};
+function assessMonthsOf(a){ return (db.settings.assessMonths||{})[a]||DEFAULT_ASSESS_MONTHS[a]||[]; }
+function setAssessMonth(a,mm,on){
+  const cur=new Set(assessMonthsOf(a));
+  on?cur.add(mm):cur.delete(mm);
+  db.settings.assessMonths=db.settings.assessMonths||{};
+  db.settings.assessMonths[a]=[...cur].sort();
+  save(); render();
+}
+/* Attendance for an assessment: present days ÷ working days, over its selected months that have working days entered. */
+function assessAtt(id,a){
+  const want=assessMonthsOf(a), ms=academicMonths().filter(m=>want.includes(m.slice(5)));
+  let p=0,w=0; const missing=[];
+  ms.forEach(m=>{const wd=(db.workDays||{})[m]; if(wd){p+=monthPresent(id,m); w+=wd;} else missing.push(m);});
+  return {p,w,pct:w?Math.min(100,Math.round(p/w*100)):null,missing};
+}
+function assessAttCell(s,a){
+  const x=assessAtt(s.id,a);
+  if(x.pct===null) return `<td class="num muted" data-c="${s.id}:${a}_att">—</td>`;
+  return `<td class="num" data-c="${s.id}:${a}_att">${x.p}/${x.w} <b>${x.pct}%</b></td>`;
+}
+
+/* ==================== CERTIFICATES ==================== */
+function vCerts(){
+  const t=S.certType, c=S.cert;
+  const act=db.students.filter(s=>s.status==='Active').sort(sortStu);
+  const labels={bonafide:'Bonafide Certificate',tc:'Transfer Certificate (TC)'};
+  return `<div class="card"><div class="tabs">
+      ${Object.keys(labels).map(k=>`<button class="${t===k?'on':''}" onclick="S.certType='${k}';render()">${labels[k]}</button>`).join('')}
+    </div>
+    <div class="fields">
+      <div><label>Student *</label><select onchange="S.cert.id=this.value;render()">${opts(act.map(s=>[s.id,`${s.admNo} — ${s.name} (${s.class}-${s.section})`]),c.id,'— select —')}</select></div>
+      <div><label>${t==='bonafide'?'Purpose':'Receiving School / Reason'}</label>
+        <input value="${esc(c.purpose)}" oninput="S.cert.purpose=this.value" placeholder="${t==='bonafide'?'e.g., Scholarship / Bank account':'e.g., Govt High School, Name'}"></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="generateCert()">Generate ${t==='bonafide'?'Bonafide':'TC'}</button>
+      ${t==='tc'?'<span class="muted">Generating a TC marks the student as “TC Issued”.</span>':''}</div>
+  </div><div id="certOut"></div>`;
+}
+function generateCert(){
+  const s=db.students.find(x=>x.id===S.cert.id);
+  if(!s){toast('Please select a student',true);return;}
+  const st=db.settings, t=S.certType, dt=today();
+  let no;
+  if(t==='tc'){
+    if(s.status==='TC Issued'&&!confirm(`${s.name} already has a TC issued. Issue another?`)) return;
+    if(!confirm(`Issue TC for ${s.name}? The student will be marked “TC Issued” and removed from class lists.`)) return;
+    db.seq.tc++;
+    no=`TC/${st.academicYear}/${String(db.seq.tc).padStart(4,'0')}`;
+    s.status='TC Issued';
+  }else{
+    db.seq.bon++;
+    no=`BON/${st.academicYear}/${String(db.seq.bon).padStart(4,'0')}`;
+  }
+  db.certs.push({no,type:t,studentId:s.id,name:s.name,admNo:s.admNo,cls:`${s.class}-${s.section}`,date:dt,purpose:S.cert.purpose||''});
+  save();
+  $('#certOut').innerHTML=`<div class="row noprint" style="margin:12px 0"><button class="btn" onclick="printNow()">🖨️ Print Certificate</button></div>
+    <div id="printArea">${certHTML(t,s,no,dt)}</div>`;
+  toast('Certificate generated: '+no);
+}
+function certHTML(t,s,no,dt){
+  const st=db.settings, pr=S.cert.purpose;
+  const he=s.gender==='F'?'daughter':'son';
+  const body=t==='bonafide'
+    ?`<p>This is to certify that <b>${esc(s.name)}</b>, ${he} of <b>${esc(s.fatherName)}</b>, bearing Admission No. <b>${esc(s.admNo)}</b>, is a bonafide student of this school, studying in Class <b>${esc(s.class)}</b>, Section <b>${esc(s.section)}</b> (${esc(s.medium)} medium) during the academic year ${esc(st.academicYear)}.</p>
+       <p>Date of birth as per school records: ${fmtDate(s.dob)}.</p>
+       <p>This certificate is issued for: <b>${esc(pr||'official purpose')}</b>.</p>`
+    :`<p>This is to certify that <b>${esc(s.name)}</b>, ${he} of <b>${esc(s.fatherName)}</b>, bearing Admission No. <b>${esc(s.admNo)}</b>, was a student of this school in Class <b>${esc(s.class)}-${esc(s.section)}</b> and is transferred ${pr?'to <b>'+esc(pr)+'</b>':'as requested'}.</p>
+       <p>Date of birth: ${fmtDate(s.dob)} · Date of admission: ${fmtDate(s.admissionDate)} · Date of leaving: ${fmtDate(dt)}.</p>`;
+  return `<div class="sheet">
+    <h2>${esc(st.schoolName)}</h2>
+    <div style="text-align:center">UDISE: ${esc(st.udise||'—')} · ${esc(st.mandal)}, ${esc(st.district)} District</div>
+    <h3 style="margin-top:22px;text-decoration:underline">${t==='bonafide'?'BONAFIDE CERTIFICATE':'TRANSFER CERTIFICATE'}</h3>
+    <div style="display:flex;justify-content:space-between;margin:14px 0"><span>Ref No: <b>${esc(no)}</b></span><span>Date: ${fmtDate(dt)}</span></div>
+    <div style="line-height:1.8;font-size:16px">${body}</div>
+    <div style="margin-top:60px;display:flex;justify-content:space-between"><div>Class Teacher</div><div>Head Master<br>${esc(st.hm)}</div></div>
+    <div style="margin-top:30px;text-align:center;font-size:12px">(School Seal)</div>
+  </div>`;
+}
+
+/* ==================== TC ISSUED / REMOVED STUDENTS ==================== */
+const REMOVED='Removed (Long Absent)';
+/* Number of most recent consecutive recorded days the student was absent. */
+function consecutiveAbsent(id){
+  const dates=Object.keys(db.attendance).filter(d=>db.attendance[d][id]).sort().reverse();
+  let n=0;
+  for(const d of dates){ if(db.attendance[d][id]==='A') n++; else break; }
+  return n;
+}
+function lastPresent(id){
+  const d=Object.keys(db.attendance).filter(x=>db.attendance[x][id]==='P').sort().pop();
+  return d?fmtDate(d):'—';
+}
+function setStatus(id,status,reason){
+  const s=db.students.find(x=>x.id===id); if(!s) return;
+  s.status=status;
+  if(status==='Active'){ s.statusDate=''; s.statusReason=''; }
+  else{
+    s.statusDate=today(); s.statusReason=reason||'';
+    if(status==='TC Issued'&&!s.tcNo){
+      db.seq.tc=(db.seq.tc||0)+1;
+      s.tcNo=`TC/${db.settings.academicYear}/${String(db.seq.tc).padStart(4,'0')}`;
+    }
+  }
+  save(); toast(status==='Active'?'Student restored to active list':`Status set: ${status}`); render();
+}
+function issueTC(id){
+  const r=prompt('TC reason / new school name:','Transfer to another school');
+  if(r===null) return;
+  setStatus(id,'TC Issued',r);
+}
+function removeStudent(id){
+  if(!confirm('Remove this student from the active lists (long absent)? Records are kept and can be restored.')) return;
+  setStatus(id,REMOVED,'Long absent');
+}
+function restoreStudent(id){
+  if(!confirm('Restore this student to the active list?')) return;
+  setStatus(id,'Active');
+}
+function vTcRemoved(){
+  const thr=db.settings.longAbsentDays||30;
+  const cand=db.students.filter(s=>s.status==='Active')
+    .map(s=>({s,n:consecutiveAbsent(s.id)})).filter(x=>x.n>=thr).sort((a,b)=>b.n-a.n);
+  const tcs=db.students.filter(s=>s.status==='TC Issued').sort(sortStu);
+  const rem=db.students.filter(s=>s.status===REMOVED).sort(sortStu);
+  const nameCols=s=>`<td>${esc(s.admNo||'—')}</td><td>${esc(s.name)}</td><td>${esc(s.class)}-${esc(s.section)}</td><td>${esc(s.fatherName||'—')}</td>`;
+  const candRows=cand.map(({s,n})=>`<tr>${nameCols(s)}<td class="num"><b>${n}</b></td><td>${lastPresent(s.id)}</td>
+    <td><button class="btn sm" onclick="issueTC('${s.id}')">Issue TC</button>
+    <button class="btn sm danger" onclick="removeStudent('${s.id}')">Remove (long absent)</button></td></tr>`).join('');
+  const tcRows=tcs.map(s=>`<tr><td>${esc(s.tcNo||'—')}</td>${nameCols(s)}<td>${fmtDate(s.statusDate)}</td><td>${esc(s.statusReason||'')}</td>
+    <td><button class="btn sm ghost" onclick="restoreStudent('${s.id}')">Restore to active</button></td></tr>`).join('');
+  const remRows=rem.map(s=>`<tr>${nameCols(s)}<td>${fmtDate(s.statusDate)}</td><td>${esc(s.statusReason||'')}</td>
+    <td><button class="btn sm ghost" onclick="restoreStudent('${s.id}')">Restore to active</button></td></tr>`).join('');
+  return `<div class="card"><p class="muted">Students who leave mid-year (TC issued) or are absent for ${thr}+ recorded days are moved out of the active lists. Marks and attendance of removed students are kept.</p>
+    <h2>Long-absent candidates (${cand.length})</h2>
+    <div style="overflow:auto"><table><thead><tr><th>Adm No</th><th>Name</th><th>Class</th><th>Father</th><th>Consecutive absent days</th><th>Last present</th><th>Action</th></tr></thead>
+    <tbody>${candRows||`<tr><td colspan="7" class="empty">No students absent for ${thr}+ days</td></tr>`}</tbody></table></div></div>
+  <div class="card"><h2>TC Issued (${tcs.length})</h2>
+    <div style="overflow:auto"><table><thead><tr><th>TC No</th><th>Adm No</th><th>Name</th><th>Class</th><th>Father</th><th>Date</th><th>Reason / new school</th><th>Action</th></tr></thead>
+    <tbody>${tcRows||'<tr><td colspan="8" class="empty">No TC issued</td></tr>'}</tbody></table></div></div>
+  <div class="card"><h2>Removed — long absent (${rem.length})</h2>
+    <div style="overflow:auto"><table><thead><tr><th>Adm No</th><th>Name</th><th>Class</th><th>Father</th><th>Date</th><th>Reason</th><th>Action</th></tr></thead>
+    <tbody>${remRows||'<tr><td colspan="7" class="empty">No removed students</td></tr>'}</tbody></table></div></div>`;
+}
+
+
+/* ==================== MY CUSTOM TABS ==================== */
+/* The school defines its own register: a name and its columns. Each tab's rows are kept in db.custom. */
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function createCTab(){
+  const name=(document.getElementById('ctName').value||'').trim();
+  const cols=(document.getElementById('ctCols').value||'').split(',').map(x=>x.trim()).filter(Boolean);
+  if(!name){toast('Enter a tab name',true);return;}
+  if(!cols.length){toast('Enter at least one column name',true);return;}
+  const t={id:newId('ct'),name,columns:cols.map((label,i)=>({key:'c'+i,label})),rows:[]};
+  db.custom=db.custom||[]; db.custom.push(t); save();
+  S.ctab=t.id; render(); toast('Tab created');
+}
+function openCTab(id){S.ctab=id;render();}
+function closeCTab(){S.ctab=null;render();}
+function delCTab(id){
+  if(!confirm('Delete this tab and all its rows?')) return;
+  db.custom=(db.custom||[]).filter(t=>t.id!==id); save();
+  S.ctab=null; render(); toast('Tab deleted');
+}
+function addCRow(tid){
+  const t=(db.custom||[]).find(x=>x.id===tid); if(!t) return;
+  t.rows.push({id:newId('r')}); save(); render();
+}
+function setCRow(tid,rid,key,val){
+  const t=(db.custom||[]).find(x=>x.id===tid); if(!t) return;
+  const r=t.rows.find(x=>x.id===rid); if(!r) return;
+  r[key]=val; save();
+}
+function delCRow(tid,rid){
+  if(!confirm('Delete this row?')) return;
+  const t=(db.custom||[]).find(x=>x.id===tid); if(!t) return;
+  t.rows=t.rows.filter(x=>x.id!==rid); save(); render();
+}
+function exportCTab(tid){
+  const t=(db.custom||[]).find(x=>x.id===tid); if(!t) return;
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[t.columns.map(c=>q(c.label)).join(',')].concat(t.rows.map(r=>t.columns.map(c=>q(r[c.key])).join(',')));
+  downloadFile(`${t.name.replace(/[^\w\- ]+/g,'')||'tab'}.csv`,'\uFEFF'+lines.join('\r\n'),'text/csv');
+}
+function vCustomTabs(){
+  const cur=(db.custom||[]).find(t=>t.id===S.ctab);
+  if(cur) return vCustomTab(cur);
+  const list=(db.custom||[]).map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${t.columns.map(c=>esc(c.label)).join(', ')}</td><td class="num">${t.rows.length}</td>
+    <td><button class="btn sm" onclick="openCTab('${t.id}')">Open</button> <button class="btn sm danger" onclick="delCTab('${t.id}')">Delete</button></td></tr>`).join('');
+  return `<div class="card"><h2>My Custom Tabs</h2>
+    <p class="muted">Make your own register or list. Give it a name and its columns. Example: "Sports Participation" with columns Name, Event, Position, Date.</p>
+    <div class="fields">
+      <div><label>Tab name</label><input id="ctName" placeholder="e.g. Sports Participation"></div>
+      <div><label>Columns (comma separated)</label><input id="ctCols" placeholder="Name, Event, Position, Date"></div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" onclick="createCTab()">+ Create tab</button></div></div>
+  <div class="card" style="overflow:auto"><table><thead><tr><th>Tab</th><th>Columns</th><th>Rows</th><th></th></tr></thead>
+    <tbody>${list||'<tr><td colspan="4" class="empty">No custom tabs yet. Create one above.</td></tr>'}</tbody></table></div>`;
+}
+function vCustomTab(t){
+  const head=t.columns.map(c=>`<th>${esc(c.label)}</th>`).join('');
+  const rows=t.rows.map(r=>`<tr>${t.columns.map(c=>`<td><input value="${esc(r[c.key]||'')}" onchange="setCRow('${t.id}','${r.id}','${c.key}',this.value)"></td>`).join('')}
+    <td><button class="btn sm danger" onclick="delCRow('${t.id}','${r.id}')">✕</button></td></tr>`).join('');
+  return `<div class="card"><div class="row">
+      <button class="btn ghost sm" onclick="closeCTab()">← All custom tabs</button>
+      <h2 style="margin:0">${esc(t.name)}</h2>
+      <button class="btn sm" onclick="addCRow('${t.id}')">+ Add row</button>
+      <button class="btn ghost sm" onclick="exportCTab('${t.id}')">Export to Excel (CSV)</button>
+    </div><p class="muted" style="margin-top:8px">Type in a box and move away to save. ${t.rows.length} rows.</p></div>
+  <div class="card" style="overflow:auto"><table><thead><tr>${head}<th></th></tr></thead>
+    <tbody>${rows||`<tr><td colspan="${t.columns.length+1}" class="empty">No rows yet. Click "+ Add row".</td></tr>`}</tbody></table></div>`;
+}
+
+
+/* ==================== LIST BUILDER ==================== */
+/* Left: every student field. Right: the columns for the list, in order. Filters choose the students.
+   Layouts can be saved as presets (db.reportPresets) and reused when the office asks for the same list again. */
+const LB_DEFAULT=['slno','admNo','name','gender','fatherName','motherName','dob','pen','aadhaar','apaar','joiningDate','casteName','religion','address','parentMobile','identificationMarks','admissionDate','fatherAadhaar','motherAadhaar'];
+const LB_EXTRA=[['slno','Sl No'],['age','Age (as on date)'],['className','Class-Section']];
+function lbFields(){
+  const out=[];
+  PROFILE.forEach(sec=>sec.fields.forEach(x=>out.push([x[0],x[1].replace(/\s*\*$/,'')])));
+  return out.concat(LB_EXTRA);
+}
+function lbLabel(k){
+  const st=lbState(); if(st.blanks&&st.blanks[k]) return st.blanks[k];
+  const f=lbFields().find(x=>x[0]===k); return f?f[1]:k;
+}
+/* Sections: classes VI and VII have A, B. Classes VIII to X have A, B, C. */
+function secsFor(cls){ return ['VI','VII'].includes(cls)?['A','B']:['VIII','IX','X'].includes(cls)?['A','B','C']:['A','B','C']; }
+/* Medium by section: VI–VII: A Telugu, B English. VIII–X: A and B Telugu, C English. */
+function secMedium(cls,sec){
+  if(['VI','VII'].includes(cls)) return sec==='B'?'English':'Telugu';
+  if(['VIII','IX','X'].includes(cls)) return sec==='C'?'English':'Telugu';
+  return 'Telugu';
+}
+function secOpts(cls){ return secsFor(cls).map(x=>[x,`${x} (${secMedium(cls,x)} medium)`]); }
+/* Student form: class change rebuilds the section list; section change sets medium. */
+function stuClassChanged(f){
+  const cl=f.querySelector('[name=class]'), se=f.querySelector('[name=section]'), me=f.querySelector('[name=medium]');
+  const c=cl.value, keep=secsFor(c).includes(se.value)?se.value:'';
+  se.innerHTML=opts(secOpts(c),keep,'— select —');
+  if(keep&&me) me.value=secMedium(c,keep);
+}
+function stuSecChanged(f){
+  const se=f.querySelector('[name=section]'), me=f.querySelector('[name=medium]');
+  if(se.value&&me) me.value=secMedium(f.querySelector('[name=class]').value,se.value);
+}
+const isBlankCol=k=>/^b[0-9a-z]+$/.test(k)&&!!(lbState().blanks&&lbState().blanks[k]);
+function lbState(){
+  if(!S.rep) S.rep={cols:LB_DEFAULT.slice(),f:{cls:'',sec:'',gender:'',cat:'',rel:'',med:'',status:'Active',ageFrom:'',ageTo:'',asOf:'',sort:'class'},title:'Student List'};
+  return S.rep;
+}
+function ageYears(dob,asOf){
+  let d=String(dob||''); const m1=d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if(m1) d=`${m1[3]}-${m1[2]}-${m1[1]}`;
+  const b=new Date(d), a=new Date(asOf); if(!d||isNaN(b)||isNaN(a)) return null;
+  let y=a.getFullYear()-b.getFullYear(); const mm=a.getMonth()-b.getMonth();
+  if(mm<0||(mm===0&&a.getDate()<b.getDate())) y--;
+  return y;
+}
+function lbRows(st){
+  const f=st.f, asOf=f.asOf||new Date().toISOString().slice(0,10), st0=f.status||'Active';
+  const ci=c=>{const i=CLASSES.indexOf(c); return i<0?99:i;};
+  let L=db.students.filter(s=>(st0==='All'||s.status===st0)&&(!f.cls||s.class===f.cls)&&(!f.sec||s.section===f.sec)
+    &&(!f.gender||s.gender===f.gender)&&(!f.cat||s.category===f.cat)&&(!f.rel||s.religion===f.rel)&&(!f.med||s.medium===f.med));
+  L=L.map(s=>({s,age:ageYears(s.dob,asOf)}))
+     .filter(x=>(f.ageFrom===''||f.ageFrom===undefined||(x.age!==null&&x.age>=+f.ageFrom))
+              &&(f.ageTo===''||f.ageTo===undefined||(x.age!==null&&x.age<=+f.ageTo)));
+  const cmpText=(a,b)=>String(a||'').localeCompare(String(b||''));
+  const by={
+    class:(a,b)=>ci(a.s.class)-ci(b.s.class)||cmpText(a.s.section,b.s.section)||(+a.s.rollNo||0)-(+b.s.rollNo||0),
+    name:(a,b)=>cmpText(a.s.name,b.s.name),
+    admNo:(a,b)=>cmpText(a.s.admNo,b.s.admNo),
+    age:(a,b)=>(b.age||0)-(a.age||0)||cmpText(a.s.name,b.s.name)
+  };
+  L.sort(by[f.sort]||by.class);
+  return L;
+}
+function lbCell(k,s,i,age){
+  if(k==='slno') return i+1;
+  if(isBlankCol(k)) return (db.listNotes||{})[k+'|'+s.id]||'';
+  if(k==='age') return age===null||age===undefined?'':age;
+  if(k==='className') return `${s.class||''}-${s.section||''}`;
+  const v=s[k]; if(v===undefined||v===null) return '';
+  if(k==='gender') return ({M:'Male',F:'Female',T:'Transgender'})[v]||v;
+  if(/date|dob/i.test(k)) return v?fmtDate(v):'';
+  return v;
+}
+function lbSet(k,v){
+  const st=lbState(); st.f[k]=v;
+  if(k==='cls'&&v&&st.f.sec&&!secsFor(v).includes(st.f.sec)) st.f.sec='';
+  render();
+}
+function lbNote(k,sid,v){ db.listNotes=db.listNotes||{}; db.listNotes[k+'|'+sid]=v; save(); }
+function lbAddBlank(){
+  const st=lbState(), v=(document.getElementById('lbBlankName').value||'').trim();
+  if(!v){toast('Write a heading first, e.g. Bus Route',true);return;}
+  st.blanks=st.blanks||{}; const k='b'+Date.now().toString(36);
+  st.blanks[k]=v; st.cols.push(k); render();
+}
+function lbSetTitle(v){ lbState().title=v||'Student List'; }
+function lbAdd(k){const st=lbState(); if(!st.cols.includes(k)) st.cols.push(k); render();}
+function lbAddAll(){const st=lbState(); lbFields().forEach(([k])=>{if(!st.cols.includes(k)) st.cols.push(k);}); render();}
+function lbRemove(k){const st=lbState(); st.cols=st.cols.filter(x=>x!==k); render();}
+function lbClear(){lbState().cols=[]; render();}
+function lbDefault(){lbState().cols=LB_DEFAULT.slice(); render();}
+function lbMove(i,d){const st=lbState(), j=i+d; if(j<0||j>=st.cols.length) return; [st.cols[i],st.cols[j]]=[st.cols[j],st.cols[i]]; render();}
+function lbDrag(e,mode,key){ e.dataTransfer.setData('text/plain',mode+'|'+key); e.dataTransfer.effectAllowed='move'; }
+function lbDrop(e,idx){
+  e.preventDefault(); e.stopPropagation();
+  const [mode,key]=(e.dataTransfer.getData('text/plain')||'').split('|');
+  if(!key) return;
+  const st=lbState();
+  if(mode==='move'){ const from=st.cols.indexOf(key); if(from<0) return; st.cols.splice(from,1); if(from<idx) idx--; }
+  else if(st.cols.includes(key)) return;
+  st.cols.splice(Math.max(0,Math.min(idx,st.cols.length)),0,key);
+  render();
+}
+function lbSavePreset(){
+  const st=lbState(), n=(document.getElementById('lbPreName').value||'').trim();
+  if(!n){toast('Type a name for this layout',true);return;}
+  db.reportPresets=db.reportPresets||[];
+  db.reportPresets.push({id:newId('lp'),name:n,cols:st.cols.slice(),blanks:Object.assign({},st.blanks||{}),f:Object.assign({},st.f),title:st.title});
+  save(); toast('Layout saved'); render();
+}
+function lbLoadPreset(id){
+  const p=(db.reportPresets||[]).find(x=>x.id===id); if(!p) return;
+  S.rep={cols:p.cols.slice(),blanks:Object.assign({},p.blanks||{}),f:Object.assign({cls:'',sec:'',gender:'',cat:'',rel:'',med:'',status:'Active',ageFrom:'',ageTo:'',asOf:'',sort:'class'},p.f),title:p.title||'Student List'};
+  if(S.rep.f.cls&&S.rep.f.sec&&!secsFor(S.rep.f.cls).includes(S.rep.f.sec)) S.rep.f.sec='';
+  render(); toast('Layout loaded: '+p.name);
+}
+function lbClearFilters(){
+  const st=lbState(); st.f=Object.assign({},st.f,{cls:'',sec:'',gender:'',cat:'',rel:'',med:'',status:'Active',ageFrom:'',ageTo:''}); render();
+}
+function lbFilterText(f){
+  const parts=[];
+  if(f.cls) parts.push('Class '+f.cls);
+  if(f.sec) parts.push('Section '+f.sec);
+  if(f.gender) parts.push({M:'Male',F:'Female',T:'Transgender'}[f.gender]||f.gender);
+  if(f.cat) parts.push('Category '+f.cat);
+  if(f.rel) parts.push('Religion '+f.rel);
+  if(f.med) parts.push('Medium '+f.med);
+  if(f.status&&f.status!=='All') parts.push('Status '+f.status);
+  if(f.ageFrom!==''&&f.ageFrom!==undefined) parts.push('Age from '+f.ageFrom);
+  if(f.ageTo!==''&&f.ageTo!==undefined) parts.push('Age to '+f.ageTo);
+  return parts.length?parts.join(' · '):'No filters (all students)';
+}
+function lbDelPreset(id){
+  if(!confirm('Delete this saved layout?')) return;
+  db.reportPresets=(db.reportPresets||[]).filter(x=>x.id!==id); save(); render();
+}
+function lbExport(){
+  const st=lbState(), rows=lbRows(st), asOf=st.f.asOf||new Date().toISOString().slice(0,10);
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[st.cols.map(k=>q(lbLabel(k))).join(',')].concat(rows.map((x,i)=>st.cols.map(k=>q(lbCell(k,x.s,i,x.age))).join(',')));
+  downloadFile(`${(st.title||'list').replace(/[^\w\- ]+/g,'')}.csv`,'﻿'+lines.join('\r\n'),'text/csv');
+}
+function vListBuilder(){
+  const st=lbState(), f=st.f, fields=lbFields();
+  const avail=fields.filter(x=>!st.cols.includes(x[0]));
+  const rows=lbRows(st), asOf=f.asOf||new Date().toISOString().slice(0,10);
+  const opt=(arr,val,all)=>(all?[['',all]]:[]).concat(arr).map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val??'')?'selected':''}>${esc(l)}</option>`).join('');
+  const sel=(k,label,arr,all)=>`<div><label>${label}</label><select onchange="lbSet('${k}',this.value)">${opt(arr,f[k],all)}</select></div>`;
+  const ofList=a=>a.map(x=>[x,x]);
+  const cnt=g=>rows.filter(x=>x.s.gender===g).length;
+  const presets=(db.reportPresets||[]).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="num">${p.cols.length}</td>
+    <td><button class="btn sm" onclick="lbLoadPreset('${p.id}')">Load</button> <button class="btn sm danger" onclick="lbDelPreset('${p.id}')">Delete</button></td></tr>`).join('');
+  const head=st.cols.map(k=>`<th>${esc(lbLabel(k))}</th>`).join('');
+  const body=rows.map((x,i)=>`<tr>${st.cols.map(k=>isBlankCol(k)
+      ?`<td class="no-print-keep"><input value="${esc(lbCell(k,x.s,i,x.age))}" style="min-width:120px" onchange="lbNote('${k}','${x.s.id}',this.value)"></td>`
+      :`<td>${esc(String(lbCell(k,x.s,i,x.age)))}</td>`).join('')}</tr>`).join('');
+  const top=`<div class="card no-print"><h2>Choose the list</h2><div class="fields">
+      ${sel('cls','Class',ofList(CLASSES),'All classes')}
+      ${sel('sec','Section',f.cls?secOpts(f.cls):ofList(['A','B','C']),'All sections')}
+      ${sel('gender','Gender',[['M','Male'],['F','Female'],['T','Transgender']],'All genders')}
+    </div><p class="muted" style="margin-top:8px">Classes VI and VII: A (Telugu medium), B (English medium). Classes VIII to X: A and B (Telugu medium), C (English medium).</p></div>`;
+  return top+`
+  <div class="card no-print"><div class="row">
+    <b>Build a student list</b><span class="muted">Left: all fields. Drag or press → to move a field to the right. Set filters, then the list is generated below. Save a layout to reuse it.</span>
+  </div></div>
+  <div class="lb-grid no-print">
+    <div class="card"><h2>All fields</h2>
+      <div class="lb-list">${avail.map(([k,l])=>`<div class="lb-item" draggable="true" ondragstart="lbDrag(event,'add','${k}')"><span>${esc(l)}</span><button class="btn sm" onclick="lbAdd('${k}')">→</button></div>`).join('')||'<div class="muted">All fields are in use</div>'}</div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="lbAddAll()">Add all</button></div>
+    </div>
+    <div class="card"><h2>List columns (in order)</h2>
+      <div class="lb-list lb-drop" ondragover="event.preventDefault()" ondrop="lbDrop(event,${st.cols.length})">
+        ${st.cols.map((k,i)=>`<div class="lb-item" draggable="true" ondragstart="lbDrag(event,'move','${k}')" ondragover="event.preventDefault()" ondrop="lbDrop(event,${i})">
+          <span>${i+1}. ${esc(lbLabel(k))}</span>
+          <span><button class="btn sm ghost" onclick="lbMove(${i},-1)">↑</button> <button class="btn sm ghost" onclick="lbMove(${i},1)">↓</button> <button class="btn sm danger" onclick="lbRemove('${k}')">✕</button></span></div>`).join('')
+          || '<div class="muted">Nothing selected. Add fields from the left.</div>'}
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="lbClear()">Clear all</button><button class="btn ghost sm" onclick="lbDefault()">Standard list</button></div>
+      <div class="row" style="margin-top:12px"><input id="lbBlankName" placeholder="Write a heading not in the left list, e.g. Bus Route" style="flex:1"><button class="btn sm" onclick="lbAddBlank()">+ Add blank column</button></div>
+      <p class="muted">A blank column is filled by typing in the list below, or left empty for handwriting when printed.</p>
+    </div>
+  </div>
+  <div class="card no-print"><h2>Filters</h2>
+    <div class="fields">
+      ${sel('cat','Social category',ofList(['SC','ST','BC-A','BC-B','BC-C','BC-D','BC-E','OC','EWS','Minority']),'All')}
+      ${sel('rel','Religion',ofList(['Hindu','Muslim','Christian','Sikh','Buddhist','Jain','Other']),'All')}
+      ${sel('med','Medium',ofList(['Telugu','English','Urdu']),'All')}
+      ${sel('status','Status',[['Active','Active only'],['All','All students'],...STATUSES.filter(x=>x!=='Active').map(x=>[x,x])])}
+      <div><label>Age from (years)</label><input type="number" min="0" value="${esc(f.ageFrom)}" onchange="lbSet('ageFrom',this.value)"></div>
+      <div><label>Age to (years)</label><input type="number" min="0" value="${esc(f.ageTo)}" onchange="lbSet('ageTo',this.value)"></div>
+      <div><label>Age as on</label><input type="date" value="${esc(f.asOf||asOf)}" onchange="lbSet('asOf',this.value)"></div>
+      ${sel('sort','Sort by',[['class','Class → Section → Roll'],['name','Name (A–Z)'],['admNo','Admission No'],['age','Age (oldest first)']])}
+    </div>
+  </div>
+  <div class="card no-print"><h2>Saved layouts</h2>
+    <div class="row"><input id="lbPreName" placeholder="Name for this layout, e.g. Gender-wise list VI"><button class="btn sm" onclick="lbSavePreset()">Save layout</button></div>
+    <div style="overflow:auto;margin-top:10px"><table><tbody>${presets||'<tr><td class="empty">No saved layouts yet</td></tr>'}</tbody></table></div>
+  </div>
+  <div class="card" id="printArea">
+    <div class="row no-print"><input value="${esc(st.title)}" onchange="lbSetTitle(this.value)" style="max-width:360px" placeholder="List title">
+      <span class="muted">${rows.length} students</span>
+      <span class="muted">Filters: ${esc(lbFilterText(f))}</span>
+      ${rows.length?'':`<button class="btn sm" onclick="lbClearFilters()">Clear filters</button>`}
+      <button class="btn ghost sm" onclick="printNow()">🖨 Print</button>
+      <button class="btn ghost sm" onclick="lbExport()">Export to Excel (CSV)</button></div>
+    <div style="text-align:center;margin:8px 0"><h2 style="margin:0">${esc(st.title)}</h2>
+      <div class="muted">${esc(db.settings.schoolName)} · Academic Year ${esc(db.settings.academicYear)} · Age as on ${esc(fmtDate(asOf))}</div></div>
+    <div style="overflow:auto"><table><thead><tr>${head||'<th>Select columns on the left</th>'}</tr></thead>
+      <tbody>${body||`<tr><td colspan="${Math.max(1,st.cols.length)}" class="empty">No students match these filters</td></tr>`}</tbody></table></div>
+    <div class="row" style="margin-top:10px"><b>Total: ${rows.length}</b><span>Male: ${cnt('M')}</span><span>Female: ${cnt('F')}</span><span>Transgender: ${cnt('T')}</span></div>
+  </div>`;
+}
+
+/* ==================== CUSTOM LIST (one tab: student lists + blank lists) ==================== */
+function vCustomList(){
+  const mode=S.clMode||'students';
+  const bar=`<div class="card no-print"><div class="row">
+      <button class="btn sm ${mode==='students'?'acc':'ghost'}" onclick="S.clMode='students';render()">Student list (from student data)</button>
+      <button class="btn sm ${mode==='blank'?'acc':'ghost'}" onclick="S.clMode='blank';render()">Blank list (type your own)</button>
+    </div><p class="muted" style="margin-top:8px">${mode==='students'
+      ? 'Choose the columns and filters. The list is made from the student details.'
+      : 'Make your own register: give it a name and columns, then type the rows.'}</p></div>`;
+  return bar+(mode==='students'?vListBuilder():vCustomTabs());
+}
+
+
+/* ==================== REGISTERS ==================== */
+function registerData(type){
+  const act=db.students.filter(s=>s.status==='Active').sort(sortStu);
+  const pick=f=>act.filter(f);
+  switch(type){
+    case 'adm': return{title:'Admission Register (Active students)',head:['S.No','Adm No','Admission Date','Name','Class','Sec','Sex','DOB','Father Name','Category','Status'],
+      rows:act.map((s,i)=>[i+1,s.admNo,fmtDate(s.admissionDate),s.name,s.class,s.section,s.gender,fmtDate(s.dob),s.fatherName,s.category,s.status])};
+    case 'caste': return{title:'Caste Register',head:['S.No','Name','Adm No','Class','Category','Caste Name'],
+      rows:act.map((s,i)=>[i+1,s.name,s.admNo,s.class+'-'+s.section,s.category,s.casteName||''])};
+    case 'religion': return{title:'Religion Register',head:['S.No','Name','Adm No','Class','Religion','Mother Tongue'],
+      rows:act.map((s,i)=>[i+1,s.name,s.admNo,s.class+'-'+s.section,s.religion||'',s.motherTongue||''])};
+    case 'cwsn': {const l=pick(s=>s.cwsn==='Yes');return{title:'CWSN (Children with Special Needs) Register',head:['S.No','Name','Adm No','Class','Disability Type'],
+      rows:l.map((s,i)=>[i+1,s.name,s.admNo,s.class+'-'+s.section,s.cwsnType||''])};}
+    case 'bpl': {const l=pick(s=>s.bpl==='Yes');return{title:'BPL Family Register',head:['S.No','Name','Adm No','Class','Father Name','Mobile'],
+      rows:l.map((s,i)=>[i+1,s.name,s.admNo,s.class+'-'+s.section,s.fatherName,s.parentMobile])};}
+    case 'strength': {const t=strengthTable();return{title:'Student Strength Register',head:t.head,rows:t.rows,foot:t.foot};}
+    case 'bon': case 'tc': {
+      const l=db.certs.filter(c=>c.type===type);
+      return{title:type==='bon'?'Bonafide Certificate Register':'Transfer Certificate Register',head:['Ref No','Date','Adm No','Name','Class','Purpose'],
+        rows:l.map(c=>[c.no,fmtDate(c.date),c.admNo,c.name,c.cls,c.purpose])};}
+  }
+  return{title:'',head:[],rows:[]};
+}
+function vRegisters(){
+  const r=registerData(S.regType);
+  return `<div class="card"><div class="row">
+      ${sel('Register','S.regType=this.value;render()',REGS,S.regType)}
+      <button class="btn noprint" onclick="printNow()">🖨️ Print Register</button>
+      <span class="muted">${esc(db.settings.schoolName)} · ${esc(db.settings.academicYear)}</span>
+    </div></div>
+    <div class="card" id="printArea" style="overflow:auto"><h2>${esc(r.title)}</h2>${tableHTML(r.head,r.rows,r.foot)}</div>`;
+}
+
+/* ==================== UDISE+ EXPORT ==================== */
+const UDISE_COLS=[['Admission No','admNo'],['PEN','pen'],['APAAR ID','apaar'],['Aadhaar','aadhaar'],['Student Name','name'],['Student Name (Telugu)','nameTe'],['Date of Birth','dob'],['Gender','gender'],['Mother Tongue','motherTongue'],['Religion','religion'],['Social Category','category'],['Caste Name','casteName'],['BPL','bpl'],['CWSN','cwsn'],['CWSN Type','cwsnType'],['Father Name','fatherName'],['Mother Name','motherName'],['Guardian Name','guardianName'],['Parent Mobile','parentMobile'],['Student Mobile','mobile'],['Address','address'],['Native Village','nativeVillage'],['Distance native village to school (km)','distanceToSchool'],['Village','village'],['Mandal','mandal'],['District','district'],['Pincode','pincode'],['Class','class'],['Section','section'],['Medium','medium'],['Roll No','rollNo'],['Admission Date','admissionDate'],['Previous School','previousSchool'],['Bank Name','bankName'],['Bank Account','bankAccount'],['IFSC','ifsc'],['Scholarship','scholarship'],['Status','status'],['Student State Code','stateCode']];
+function vUdise(){
+  const act=db.students.filter(s=>s.status==='Active').sort(sortStu);
+  const inc=act.filter(s=>missingFields(s).length);
+  return `<div class="card"><h2>UDISE+ Style Student Export</h2>
+    <p class="muted">Exports all active student profiles as a CSV with UDISE+-style columns (Excel-compatible, Telugu text safe). Before uploading, compare the headers with the latest official student template from your MEO / DEO office, because the official format can change between years.</p>
+    <div class="row"><button class="btn" onclick="exportUdiseCSV()">⬇️ Download CSV (${act.length} students)</button>
+      <button class="btn ghost" onclick="exportBackup()">Backup all data (JSON)</button></div></div>
+    <div class="card"><h2>Profile Completeness</h2>
+      <p>${act.length-inc.length} complete · <b>${inc.length}</b> need attention</p>
+      ${inc.length?tableHTML(['Adm No','Name','Class','Missing'],inc.map(s=>[s.admNo,s.name,s.class+'-'+s.section,missingFields(s).map(k=>LABEL[k]||k).join(', ')]),null):'<div class="empty">All active profiles are complete.</div>'}
+    </div>`;
+}
+function exportUdiseCSV(){
+  const act=db.students.filter(s=>s.status==='Active').sort(sortStu);
+  const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const lines=[UDISE_COLS.map(c=>q(c[0])).join(','),...act.map(s=>UDISE_COLS.map(c=>q(s[c[1]])).join(','))];
+  downloadFile(`UDISE_students_${db.settings.academicYear}.csv`,'\uFEFF'+lines.join('\r\n'),'text/csv;charset=utf-8');
+  toast(`Exported ${act.length} student profiles`);
+}
+
+/* ==================== SETTINGS & BACKUP ==================== */
+const MAX_KEYS=[['T1','FA tool 1 — raw max (reduced to 5)'],['T2','FA tool 2 — raw max (reduced to 5)'],['T3','FA tool 3 — raw max (reduced to 5)'],['T4','FA tool 4 slip test — raw max (reduced to 5)'],['EXAM','SA exam max (SA1 and SA2)'],['PHY','Physics exam max (Science VIII–X)'],['BIO','Biology exam max (Science VIII–X)'],['SFA','Science FA max (VIII–X)'],['CO','Co-curricular activity max (4 per SA)']];
+function vSettings(){
+  const st=db.settings;
+  const inp=(name,label,val,type)=>`<div><label>${esc(label)}</label><input name="${name}" type="${type||'text'}" value="${esc(val)}"></div>`;
+  return syncCardHTML()+`<form onsubmit="return saveSettings(event)" novalidate>
+    <div class="card"><h2>School Information</h2><div class="fields">
+      ${inp('schoolName','School Name (English)',st.schoolName)}
+      ${inp('schoolNameTe','School Name (Telugu)',st.schoolNameTe)}
+      ${inp('udise','UDISE School Code (11 digits)',st.udise)}
+      ${inp('district','District',st.district)}
+      ${inp('mandal','Mandal',st.mandal)}
+      ${inp('hm','Head Master Name',st.hm)}
+      ${inp('phone','Phone',st.phone)}
+      ${inp('academicYear','Academic Year (e.g., 2026-27)',st.academicYear)}
+    </div></div>
+    <div class="card"><h2>CCE Maximum Marks</h2><div class="fields">
+      ${MAX_KEYS.map(([k,l])=>inp('max_'+k,l,st.maxMarks[k],'number')).join('')}
+      ${inp('longAbsentDays','Long absent = consecutive absent days',st.longAbsentDays,'number')}
+    </div>
+    <p class="muted">FA tools 1–3 are each out of 5; tool 4 is out of 20 and reduced to 5 (FA total = 20). SA exam = 80. SA1 = avg FA1&amp;FA2 + exam; SA2 (annual) = avg FA1–FA4 + exam = 100. Science VIII–X exam = Physics 50 + Biology 40 + FA 10 scaled to 80.</p>
+    <div style="margin-top:12px"><label>Subjects (comma separated)</label><input name="subjects" value="${esc(st.subjects.join(', '))}"></div>
+    </div>
+    <div class="row" style="margin-bottom:18px"><button class="btn" type="submit">💾 Save Settings</button></div>
+  </form>
+  <div class="card"><h2>Backup & Restore</h2>
+    <div class="row"><button class="btn acc" type="button" onclick="exportBackup()">Export Backup (JSON)</button>
+      <button class="btn ghost" type="button" onclick="$('#impFile').click()">Import Backup</button>
+      <input id="impFile" type="file" accept=".json" onchange="importBackup(event)" style="display:none">
+      <button class="btn ghost" type="button" onclick="$('#mergeFile').click()">Merge Backup (from phone / other PC)</button>
+      <input id="mergeFile" type="file" accept=".json" onchange="mergeBackup(event)" style="display:none"></div>
+    <p class="muted">Import Backup replaces all data here. Merge Backup adds students and updates marks and attendance from another device, without removing what is already here.</p>
+    <p class="muted">Keep weekly backups on a pen drive. Browser data can be lost if the browser's site data is cleared.</p></div>
+  <div class="card" style="border-color:#f0b4ae"><h2 style="color:var(--bad)">Danger Zone</h2>
+    <button class="btn danger" type="button" onclick="resetAll()">Erase all data</button></div>`;
+}
+function saveSettings(e){
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target).entries());
+  const st=db.settings, errs=[];
+  if(f.udise && !/^\d{11}$/.test(f.udise)) errs.push('UDISE code must be 11 digits');
+  if(!/^\d{4}-\d{2}$/.test(f.academicYear||'')) errs.push('Academic year must look like 2026-27');
+  const maxMarks=Object.fromEntries(MAX_KEYS.map(([k])=>[k,+f['max_'+k]]));
+  MAX_KEYS.forEach(([k,l])=>{if(!(maxMarks[k]>0)) errs.push(`${l} must be greater than 0`);});
+  const lad=+f.longAbsentDays;
+  if(!(lad>=1)) errs.push('Long absent days must be at least 1');
+  const subjects=(f.subjects||'').split(',').map(x=>x.trim()).filter(Boolean);
+  if(!subjects.length) errs.push('Add at least one subject');
+  if(errs.length){toast(errs[0],true);return false;}
+  Object.assign(st,{schoolName:f.schoolName||st.schoolName,schoolNameTe:f.schoolNameTe,udise:f.udise,district:f.district,mandal:f.mandal,hm:f.hm,phone:f.phone,
+    academicYear:f.academicYear,maxMarks,longAbsentDays:lad,subjects});
+  save();toast('Settings saved');render();
+  return false;
+}
+function exportBackup(){
+  downloadFile(`ZPHS_backup_${today()}.json`,JSON.stringify(db,null,2),'application/json');
+  toast('Backup downloaded');
+}
+function importBackup(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);
+      if(!Array.isArray(d.students)) throw new Error('invalid');
+      if(!confirm(`Replace all current data with this backup (${d.students.length} students)?`)) return;
+      db=normalizeDB(d);
+      save();toast('Backup restored');render();
+    }catch(err){toast('This is not a valid ZPHS backup file',true);}
+  };
+  rd.readAsText(f);
+}
+function resetAll(){
+  const w=prompt('Type RESET to erase all students, marks, attendance and certificates:');
+  if(w!=='RESET') return;
+  db=blankDB();save();S.view='dashboard';render();toast('All data erased');
+}
+
+
+/* ==================== MERGE BACKUP (from phone / other PC) ==================== */
+/* Students are matched by id, admission no, APAAR, PEN, Aadhaar, or name + father name.
+   Incoming non-empty values fill or update the existing record. Marks and attendance from the file are written over
+   the same student/date/subject. Nothing that exists only here is removed. */
+function mergePlan(inc){
+  const nm=x=>String(x??'').toLowerCase().replace(/\s+/g,' ').trim();
+  const find=(s)=>{
+    const byId=db.students.find(e=>e.id===s.id); if(byId) return byId;
+    for(const k of ['admNo','apaar','pen','aadhaar']){
+      if(s[k]){const e=db.students.find(x=>x[k]&&x[k]===s[k]); if(e) return e;}
+    }
+    if(s.name&&s.fatherName){const e=db.students.find(x=>nm(x.name)===nm(s.name)&&nm(x.fatherName)===nm(s.fatherName)); if(e) return e;}
+    return null;
+  };
+  return{find};
+}
+function mergeDB(inc){
+  const pl=mergePlan(inc), idMap={}, st={added:0,updated:0,marks:0,att:0};
+  inc.students.forEach(s=>{
+    const e=pl.find(s);
+    if(e){
+      idMap[s.id]=e.id;
+      Object.keys(s).forEach(k=>{ if(k==='id') return; const v=s[k]; if(v!==''&&v!==null&&v!==undefined) e[k]=v; });
+      st.updated++;
+    }else{
+      const copy=Object.assign({},s);
+      if(!copy.id||db.students.some(x=>x.id===copy.id)) copy.id='st'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+      idMap[s.id]=copy.id; db.students.push(copy); st.added++;
+    }
+  });
+  Object.keys(inc.marks||{}).forEach(mk=>{
+    db.marks[mk]=db.marks[mk]||{};
+    Object.keys(inc.marks[mk]).forEach(sid=>{
+      const nid=idMap[sid]||sid;
+      db.marks[mk][nid]=Object.assign({},db.marks[mk][nid]||{},inc.marks[mk][sid]);
+      st.marks++;
+    });
+  });
+  Object.keys(inc.attendance||{}).forEach(d=>{
+    db.attendance[d]=db.attendance[d]||{};
+    Object.keys(inc.attendance[d]).forEach(sid=>{ db.attendance[d][idMap[sid]||sid]=inc.attendance[d][sid]; st.att++; });
+  });
+  Object.keys(inc.workDays||{}).forEach(m=>{ if(inc.workDays[m]!==undefined&&inc.workDays[m]!==null) db.workDays[m]=inc.workDays[m]; });
+  const ids=new Set((db.certs||[]).map(c=>c.id));
+  (inc.certs||[]).forEach(c=>{ if(!ids.has(c.id)){db.certs.push(c); ids.add(c.id);} });
+  ['adm','bon','tc'].forEach(k=>{db.seq[k]=Math.max(db.seq[k]||0,(inc.seq||{})[k]||0);});
+  db.custom=db.custom||[];
+  (inc.custom||[]).forEach(t=>{
+    let e=db.custom.find(x=>x.id===t.id||x.name===t.name);
+    if(!e){ db.custom.push(t); st.customTabs=(st.customTabs||0)+1; return; }
+    const have=new Set(e.rows.map(r=>r.id));
+    (t.rows||[]).forEach(r=>{ if(have.has(r.id)){ Object.assign(e.rows.find(x=>x.id===r.id),r); } else e.rows.push(r); });
+  });
+  return st;
+}
+function mergeBackup(e){
+  const f=e.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const inc=normalizeDB(JSON.parse(rd.result));
+      if(!Array.isArray(inc.students)) throw new Error('invalid');
+      if(!confirm(`Merge ${inc.students.length} students and their marks/attendance from this file into the current data? Nothing here will be deleted.`)) return;
+      const r=mergeDB(inc);
+      save();
+      toast(`Merged: ${r.added} new, ${r.updated} updated, ${r.att} attendance entries`);
+      render();
+    }catch(err){toast('This is not a valid ZPHS backup file',true);}
+  };
+  rd.readAsText(f);
+}
+
+/* ==================== AUTO-SYNC (phone ⇄ computer through one shared folder) ====================
+   Each device keeps its own file in the shared folder: ZPHS_SYNC_<device>.json (the whole data + savedAt).
+   On every change (and every 30 s) a device:
+     1. reads the other devices' files and imports any that are newer than its last import from them,
+     2. writes its own file again only if its data changed.
+   Deletions are recorded as tombstones (db.tombs) so they reach the other device.
+   Same-field edits made on both devices between two syncs: the later sync wins. */
+const SYNC_PREFIX='ZPHS_SYNC_';
+const SYNC_IDB='zphs_sync', SYNC_LAST_KEY='zphs_sync_last', SYNC_FP_KEY='zphs_sync_fp', SYNC_DEV_KEY='zphs_device';
+const SYNC_INFO={state:'off',msg:'Auto-sync is off. Choose the sync folder below.',at:''};
+let syncBusy=false, syncAgain=false, syncTimer=null;
+
+function isNativeApp(){ return !!(window.ZPHS_NATIVE && typeof ZPHS_NATIVE.syncWrite==='function'); }
+function deviceId(){
+  let d=localStorage.getItem(SYNC_DEV_KEY);
+  if(!d){ d=(isNativeApp()?'phone':'pc')+'-'+Math.random().toString(36).slice(2,7); localStorage.setItem(SYNC_DEV_KEY,d); }
+  return d;
+}
+/* Stable text form of the data (sorted keys), so the same data always gives the same text. */
+function stableStr(v){
+  if(v===null||typeof v!=='object') return JSON.stringify(v);
+  if(Array.isArray(v)) return '['+v.map(stableStr).join(',')+']';
+  return '{'+Object.keys(v).sort().filter(k=>v[k]!==undefined).map(k=>JSON.stringify(k)+':'+stableStr(v[k])).join(',')+'}';
+}
+
+/* ---- Computer (Chrome / Edge): folder handle kept in IndexedDB ---- */
+function idbOpen(){
+  return new Promise((res,rej)=>{
+    const r=indexedDB.open(SYNC_IDB,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('h');
+    r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+  });
+}
+async function idbCall(mode,fn){
+  const conn=await idbOpen();
+  return new Promise((res,rej)=>{
+    const tx=conn.transaction('h',mode); const req=fn(tx.objectStore('h'));
+    tx.oncomplete=()=>res(req?req.result:undefined); tx.onerror=()=>rej(tx.error);
+  });
+}
+const idbGet=k=>idbCall('readonly',s=>s.get(k));
+const idbSet=(k,v)=>idbCall('readwrite',s=>s.put(v,k));
+async function webFolder(){
+  const h=await idbGet('dir'); if(!h) return null;
+  return (await h.queryPermission({mode:'readwrite'}))==='granted'?h:null;
+}
+
+/* ---- One set of calls for both devices ---- */
+async function syncReady(){
+  if(isNativeApp()) return ZPHS_NATIVE.syncHasFolder()?'native':null;
+  return (await webFolder())?'web':null;
+}
+async function syncListFiles(){
+  if(isNativeApp()) return JSON.parse(ZPHS_NATIVE.syncReadAll()||'[]');
+  const dir=await webFolder(), out=[];
+  if(!dir) return out;
+  for await (const [name,h] of dir.entries()){
+    if(h.kind==='file' && name.startsWith(SYNC_PREFIX) && name.endsWith('.json')){
+      out.push({name,text:await (await h.getFile()).text()});
+    }
+  }
+  return out;
+}
+async function syncWriteName(name,text){
+  if(isNativeApp()){ if(!ZPHS_NATIVE.syncWrite(name,text)) throw new Error('cannot write to the sync folder'); return; }
+  const dir=await webFolder();
+  if(!dir) throw new Error('folder access needs to be allowed again');
+  const fh=await dir.getFileHandle(name,{create:true});
+  const w=await fh.createWritable(); await w.write(text); await w.close();
+}
+
+/* ---- Choosing the folder ---- */
+async function syncPickFolder(){
+  if(isNativeApp()){ ZPHS_NATIVE.syncPick(); return; }   // answer comes back in zphsSyncPicked()
+  if(!window.showDirectoryPicker){ toast('Use Chrome or Edge on the computer to choose a sync folder',true); return; }
+  try{
+    const h=await window.showDirectoryPicker({mode:'readwrite'});
+    await idbSet('dir',h);
+    toast('Sync folder chosen'); syncNow();
+  }catch(e){ if(e.name!=='AbortError') toast('Folder not chosen: '+e.message,true); }
+}
+window.zphsSyncPicked=function(ok){
+  if(ok){ toast('Sync folder chosen'); syncNow(); } else toast('Sync folder not chosen',true);
+};
+async function syncReAllow(){
+  const h=await idbGet('dir'); if(!h) return;
+  if((await h.requestPermission({mode:'readwrite'}))==='granted') syncNow();
+}
+
+/* ---- Merge another device's data into this one ---- */
+function syncMerge(inc){
+  db.tombs=db.tombs||{};
+  Object.assign(db.tombs, inc.tombs||{});
+  const gone=new Set(Object.keys(db.tombs));
+  (inc.students||[]).forEach(s=>{
+    if(gone.has(s.id)) return;
+    const i=db.students.findIndex(x=>x.id===s.id);
+    if(i>=0) db.students[i]=Object.assign({},s); else db.students.push(Object.assign({},s));
+  });
+  db.students=db.students.filter(s=>!gone.has(s.id));
+  Object.keys(inc.marks||{}).forEach(mk=>{
+    db.marks[mk]=db.marks[mk]||{};
+    Object.keys(inc.marks[mk]).forEach(sid=>{ if(!gone.has(sid)) db.marks[mk][sid]=Object.assign({},inc.marks[mk][sid]); });
+  });
+  Object.keys(inc.attendance||{}).forEach(d=>{ db.attendance[d]=Object.assign({},db.attendance[d]||{},inc.attendance[d]); });
+  gone.forEach(id=>{
+    Object.values(db.marks).forEach(m=>delete m[id]);
+    Object.values(db.attendance).forEach(d=>delete d[id]);
+  });
+  Object.assign(db.workDays, inc.workDays||{});
+  const cids=new Set((db.certs||[]).map(c=>c.id));
+  (inc.certs||[]).forEach(c=>{ if(!cids.has(c.id)){ db.certs.push(c); cids.add(c.id); } });
+  ['adm','bon','tc','tch'].forEach(k=>{ db.seq[k]=Math.max(db.seq[k]||0,(inc.seq||{})[k]||0); });
+  db.teachers=db.teachers||[];
+  (inc.teachers||[]).forEach(x=>{ const i=db.teachers.findIndex(y=>y.id===x.id); if(i>=0) db.teachers[i]=x; else db.teachers.push(x); });
+  db.custom=db.custom||[];
+  (inc.custom||[]).forEach(t=>{ const i=db.custom.findIndex(x=>x.id===t.id); if(i>=0) db.custom[i]=t; else db.custom.push(t); });
+  db.reportPresets=db.reportPresets||[];
+  (inc.reportPresets||[]).forEach(p=>{ const i=db.reportPresets.findIndex(x=>x.id===p.id); if(i>=0) db.reportPresets[i]=p; else db.reportPresets.push(p); });
+  db.listNotes=Object.assign(db.listNotes||{}, inc.listNotes||{});
+  db.lip=db.lip||{};
+  Object.keys(inc.lip||{}).forEach(subj=>{
+    db.lip[subj]=db.lip[subj]||{};
+    Object.keys(inc.lip[subj]||{}).forEach(ph=>{ db.lip[subj][ph]=Object.assign({},db.lip[subj][ph]||{},inc.lip[subj][ph]); });
+  });
+  Object.values(db.lip).forEach(sub=>Object.values(sub||{}).forEach(p=>{ if(p&&typeof p==='object') gone.forEach(id=>delete p[id]); }));
+}
+
+/* ---- The sync itself ---- */
+function syncSetStatus(state,msg){ SYNC_INFO.state=state; SYNC_INFO.msg=msg; SYNC_INFO.at=new Date().toLocaleTimeString('en-IN'); }
+function syncQueue(delay){ clearTimeout(syncTimer); syncTimer=setTimeout(syncNow, delay===undefined?1500:delay); }
+function syncMaybeRender(){
+  const a=document.activeElement;
+  if(S.view==='studentForm' || (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName))) return;   // do not wipe what is being typed
+  render();
+}
+async function syncNow(){
+  if(syncBusy){ syncAgain=true; return; }
+  syncBusy=true;
+  try{
+    const backend=await syncReady();
+    if(!backend){
+      syncSetStatus('off', isNativeApp()?'Choose the sync folder below.':'Choose the sync folder below, or allow folder access again.');
+      return;
+    }
+    const me=deviceId(), last=JSON.parse(localStorage.getItem(SYNC_LAST_KEY)||'{}'), from=[];
+    const files=await syncListFiles();
+    for(const f of files){
+      const dev=f.name.slice(SYNC_PREFIX.length,-5);
+      if(dev===me) continue;
+      let inc=null; try{ inc=JSON.parse(f.text); }catch(e){ continue; }
+      if(!inc || !inc.savedAt || !Array.isArray(inc.students)) continue;
+      if(last[dev] && inc.savedAt<=last[dev]) continue;     // nothing new from that device
+      syncMerge(inc); last[dev]=inc.savedAt; from.push(dev);
+    }
+    if(from.length){
+      localStorage.setItem(SYNC_LAST_KEY,JSON.stringify(last));
+      localStorage.setItem(KEY,JSON.stringify(db));
+    }
+    const fp=stableStr(db);
+    if(fp!==localStorage.getItem(SYNC_FP_KEY)){
+      await syncWriteName(SYNC_PREFIX+me+'.json', JSON.stringify(Object.assign({},db,{savedAt:new Date().toISOString(),device:me})));
+      localStorage.setItem(SYNC_FP_KEY,fp);
+    }
+    syncSetStatus('ok', from.length?`Synced. Updated from ${from.join(', ')}.`:'Synced. Everything is up to date.');
+    if(from.length){ toast('Updated from the other device'); syncMaybeRender(); }
+  }catch(e){
+    syncSetStatus('error','Sync problem: '+e.message);
+  }finally{
+    syncBusy=false;
+    if(syncAgain){ syncAgain=false; syncQueue(500); }
+  }
+}
+
+/* Settings card */
+function syncCardHTML(){
+  const cls=SYNC_INFO.state==='ok'?'ok':SYNC_INFO.state==='error'?'bad':'warn';
+  return `<div class="card no-print"><h2>Auto-sync (phone ⇄ computer)</h2>
+    <p class="muted">Use the same shared folder on the phone and the computer (for example a Google Drive folder that both devices sync). Changes made on one device then appear on the other automatically.</p>
+    <p><span class="badge ${cls}">${esc(SYNC_INFO.msg)}</span> ${SYNC_INFO.at?`<span class="muted">Last check ${esc(SYNC_INFO.at)}</span>`:''}</p>
+    <div class="row"><button class="btn" type="button" onclick="syncPickFolder()">📁 Choose sync folder</button>
+      <button class="btn ghost" type="button" onclick="syncNow()">⟳ Sync now</button>
+      ${isNativeApp()?'':'<button class="btn ghost" type="button" onclick="syncReAllow()">Allow folder access again</button>'}</div>
+    <p class="muted">On the computer use Chrome or Edge. Each device saves its own file (ZPHS_SYNC_…json) in the folder. Sync runs after each change and every 30 seconds while the app is open.</p></div>`;
+}
+
+/* Start: first check shortly after the page opens, then every 30 seconds, and when the window comes back into view */
+setTimeout(syncNow, 2500);
+setInterval(()=>{ if(!document.hidden) syncNow(); }, 30000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) syncQueue(300); });
+
+/* ==================== PARENT MESSAGES (WhatsApp / SMS) ====================
+   Message types: absent report, PTA meeting, progress report, custom message.
+   Telugu is the default language. Each message opens in the phone's WhatsApp or SMS app
+   (or a new tab on the computer); the teacher presses Send there. Nothing is sent automatically. */
+const MSG_TYPES=[['absent','గైర్హాజరు నివేదిక'],['pta','PTA సమావేశం'],['report','ప్రగతి నివేదిక'],['custom','ప్రత్యేక సందేశం']];
+const MSG_TPL={
+  absent:{
+    te:'గౌరవనీయులైన తల్లిదండ్రులకు, మీ పిల్లవాడు/పాప {name} (తరగతి {cls}-{sec}, అడ్మిషన్ నం {adm}) {date} నాడు పాఠశాలకు గైర్హాజరయ్యారు. దయచేసి క్రమం తప్పకుండా పాఠశాలకు పంపండి. - ZPHS మగనూర్',
+    en:'Dear Parent, {name} (Class {cls}-{sec}, Adm No {adm}) was ABSENT from school on {date}. Kindly ensure regular attendance. - ZPHS Maganoor'
+  },
+  pta:{
+    te:'గౌరవనీయులైన తల్లిదండ్రులకు, {name} (తరగతి {cls}-{sec}) తల్లిదండ్రుల-ఉపాధ్యాయుల సమావేశం (PTA) {info} న జరుగుతుంది. దయచేసి తప్పక హాజరు కావాలి. - ZPHS మగనూర్',
+    en:'Dear Parent, a Parent-Teacher Meeting (PTA) will be held on {info}. Please attend without fail. - ZPHS Maganoor'
+  },
+  report:{
+    te:'గౌరవనీయులైన తల్లిదండ్రులకు, {name} (తరగతి {cls}-{sec}) యొక్క {info} ప్రగతి నివేదిక సిద్ధంగా ఉంది. దయచేసి పాఠశాలలో వచ్చి తెలుసుకోండి. - ZPHS మగనూర్',
+    en:'Dear Parent, the {info} progress report of {name} (Class {cls}-{sec}) is ready. Please visit the school to collect it. - ZPHS Maganoor'
+  },
+  custom:{
+    te:'గౌరవనీయులైన తల్లిదండ్రులకు, ',
+    en:'Dear Parent, '
+  }
+};
+const MSG_INFO_LABEL={pta:'PTA తేదీ, సమయం, స్థలం (PTA date, time, place)',report:'పరీక్ష (ఉదా: FA1, SA1) (Exam, e.g. FA1, SA1)'};
+function msgTpl(type,lang){ const o=(db.settings.msgTpl||{})[type]||{}; return o[lang]||MSG_TPL[type][lang]; }
+function msgFill(type,s,date,lang,info){
+  const fill=t=>t.replace(/\{name\}/g,s.name).replace(/\{cls\}/g,s.class).replace(/\{sec\}/g,s.section)
+    .replace(/\{adm\}/g,s.admNo||'-').replace(/\{date\}/g,fmtDate(date)).replace(/\{info\}/g,info||'');
+  return lang==='both'?fill(msgTpl(type,'te'))+'\n\n'+fill(msgTpl(type,'en')):fill(msgTpl(type,lang));
+}
+function msgSaveTpl(type,lang,text){
+  db.settings.msgTpl=db.settings.msgTpl||{}; db.settings.msgTpl[type]=db.settings.msgTpl[type]||{};
+  db.settings.msgTpl[type][lang]=text.trim()||MSG_TPL[type][lang];
+  save(); toast('Message format saved'); render();
+}
+function msgResetTpl(type,lang){
+  if(db.settings.msgTpl&&db.settings.msgTpl[type]) delete db.settings.msgTpl[type][lang];
+  save(); render();
+}
+function absentStudents(date,cls,sec){
+  const day=(db.attendance||{})[date]||{};
+  return db.students.filter(s=>s.status==='Active' && (!cls||s.class===cls) && (!sec||s.section===sec) && day[s.id]==='A').sort(sortStu);
+}
+function msgRecipients(c){
+  if(c.type==='absent') return absentStudents(c.date,c.cls,c.sec);
+  return db.students.filter(s=>s.status==='Active' && (!c.cls||s.class===c.cls) && (!c.sec||s.section===c.sec)).sort(sortStu);
+}
+function absentMobile(s){ const d=String(s.parentMobile||'').replace(/\D/g,''); return d.length>=10?d.slice(-10):''; }
+/* Phone: opens WhatsApp or the SMS app with the text filled in. Computer: opens a new tab. */
+function openExternal(url){
+  if(window.ZPHS_NATIVE && typeof ZPHS_NATIVE.openUrl==='function'){ ZPHS_NATIVE.openUrl(url); return; }
+  const w=window.open(url,'_blank'); if(!w) location.href=url;
+}
+function msgLogKey(c){ return c.type+'|'+c.date; }
+function msgSend(kind,id){
+  const c=S.msgCtx, s=db.students.find(x=>x.id===id); if(!s) return;
+  const m=absentMobile(s); if(!m){ toast('No parent mobile number for '+s.name,true); return; }
+  const text=msgFill(c.type,s,c.date,c.lang,c.info);
+  const url=kind==='wa'?`https://wa.me/91${m}?text=${encodeURIComponent(text)}`:`sms:+91${m}?body=${encodeURIComponent(text)}`;
+  db.msgLog=db.msgLog||{}; const k=msgLogKey(c); db.msgLog[k]=db.msgLog[k]||{};
+  db.msgLog[k][id]=(kind==='wa'?'WhatsApp':'SMS')+' '+new Date().toLocaleTimeString('en-IN');
+  save(); render();
+  openExternal(url);
+}
+function msgCopy(id){
+  const c=S.msgCtx, s=db.students.find(x=>x.id===id); if(!s) return;
+  const text=msgFill(c.type,s,c.date,c.lang,c.info);
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Message copied'),()=>toast('Could not copy here',true));
+  else toast('Could not copy here',true);
+}
+/* Old names kept so earlier links and tests still work */
+const absentSend=(kind,id)=>msgSend(kind,id), absentCopy=id=>msgCopy(id);
+function absentMessage(s,date,lang){ return msgFill('absent',s,date,lang,''); }
+
+function vAbsentMsg(){
+  S.msgCtx=S.msgCtx||{type:'absent',date:today(),cls:'',sec:'',lang:'te',info:''};
+  const c=S.msgCtx, list=msgRecipients(c), log=(db.msgLog||{})[msgLogKey(c)]||{};
+  const lang=c.lang==='both'?'te':c.lang;
+  const withNo=list.filter(s=>absentMobile(s)).length;
+  const typeBtns=MSG_TYPES.map(([k,l])=>`<button class="btn sm ${c.type===k?'acc':'ghost'}" onclick="ctxSet('msgCtx','type','${k}')">${esc(l)}</button>`).join(' ');
+  const showDate=c.type==='absent';
+  const infoLabel=MSG_INFO_LABEL[c.type];
+  return `
+  <div class="card no-print"><h2>తల్లిదండ్రులకు సందేశం / Messages to parents</h2>
+    <div class="row" style="margin-bottom:12px">${typeBtns}</div>
+    <div class="fields">
+      ${showDate?`<div><label>తేదీ / Date</label><input type="date" value="${esc(c.date)}" onchange="ctxSet('msgCtx','date',this.value)"></div>`:''}
+      <div><label>తరగతి / Class</label><select onchange="ctxSet('msgCtx','cls',this.value);ctxSet('msgCtx','sec','')">${opts(CLASSES,c.cls,'అన్ని తరగతులు / All')}</select></div>
+      <div><label>సెక్షన్ / Section</label><select onchange="ctxSet('msgCtx','sec',this.value)">${opts(c.cls?secsFor(c.cls):['A','B','C'],c.sec,'అన్నీ / All')}</select></div>
+      <div><label>భాష / Language</label><select onchange="ctxSet('msgCtx','lang',this.value)">${opts([['te','తెలుగు (Telugu)'],['en','English'],['both','తెలుగు + English']],c.lang)}</select></div>
+      ${infoLabel?`<div><label>${esc(infoLabel)}</label><input value="${esc(c.info||'')}" placeholder="${c.type==='pta'?'ఉదా: 20-12-2026, ఉదయం 10 గం., పాఠశాల':'ఉదా: FA1'}" onchange="ctxSet('msgCtx','info',this.value)"></div>`:''}
+    </div>
+    <p style="margin-top:12px"><span class="badge ${list.length?'ok':'warn'}">${list.length} మంది / students</span>
+      ${list.length-withNo?`<span class="badge warn">${list.length-withNo} తల్లిదండ్రి ఫోన్ లేదు / no parent mobile</span>`:''}</p>
+  </div>
+  <div class="card"><h2>సందేశ రూపం / Message text (${lang==='te'?'తెలుగు':'English'})</h2>
+    <p class="muted" style="margin-top:-6px">{name}, {cls}, {sec}, {adm}, {date}, {info} స్వయంచాలకంగా నింపబడతాయి / are filled in automatically.</p>
+    <textarea id="msgTpl" rows="5" style="width:100%">${esc(msgTpl(c.type,lang))}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="msgSaveTpl('${c.type}','${lang}',document.getElementById('msgTpl').value)">రూపం సేవ్ / Save format</button>
+      <button class="btn ghost sm" onclick="msgResetTpl('${c.type}','${lang}')">ప్రామాణికానికి / Reset</button></div>
+  </div>
+  <div class="card">${list.length?`<table><thead><tr><th>#</th><th>అడ్మ్ నం / Adm</th><th>పేరు / Name</th><th>తరగతి / Class</th><th>ఫోన్ / Mobile</th><th>పంపినది / Sent</th><th></th></tr></thead><tbody>
+    ${list.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.admNo||'—')}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.class)}-${esc(s.section)}</td>
+      <td>${absentMobile(s)?esc(absentMobile(s)):'<span class="badge warn">లేదు</span>'}</td>
+      <td>${log[s.id]?`<span class="badge ok">${esc(log[s.id])}</span>`:'<span class="muted">పంపలేదు</span>'}</td>
+      <td style="white-space:nowrap"><div class="row" style="gap:6px">
+        <button class="btn sm" style="background:#25D366;box-shadow:none" ${absentMobile(s)?'':'disabled'} onclick="msgSend('wa','${s.id}')">WhatsApp</button>
+        <button class="btn sm acc" ${absentMobile(s)?'':'disabled'} onclick="msgSend('sms','${s.id}')">SMS</button>
+        <button class="btn sm ghost" onclick="msgCopy('${s.id}')">Copy</button></div></td></tr>`).join('')}
+    </tbody></table>`:`<div class="empty">${c.type==='absent'?'ఈ రోజు గైర్హాజరు విద్యార్థులు లేరు / No absent students on this date. Mark attendance first.':'విద్యార్థులు లేరు / No students in this class.'}</div>`}
+  </div>`;
+}
+
+/* ==================== LIP TRACKER (Learning Improvement Programme) ==================== */
+/* Records each student's Baseline, Midline and Endline result per subject.
+   Storage: db.lip[subject][phase][studentId] = [true|false, ...]  (one entry per competency, by position).
+   Competencies per subject, as on the LIP tracker sheet:
+     Maths: ADD, SUB, MUL, DIV, PR, LO (6)
+     English, Hindi: SP, ORF, RC, WR (4)  (English list is a best guess; edit LIP_SUBJECTS if different)
+     All other subjects: RC, PR, LO (3) */
+const LIP_PHASES=[['Baseline','బేస్‌లైన్'],['Midline','మిడ్‌లైన్'],['Endline','ఎండ్‌లైన్']];
+const LIP_SUBJECTS=[
+  ['Maths','గణితం',['ADD','SUB','MUL','DIV','PR','LO']],
+  ['English','ఇంగ్లీష్',['SP','ORF','RC','WR']],
+  ['Hindi','హిందీ',['SP','ORF','RC','WR']],
+  ['Telugu','తెలుగు',['RC','PR','LO']],
+  ['Social Studies','సాంఘిక శాస్త్రం',['RC','PR','LO']],
+  ['Science','విజ్ఞాన శాస్త్రం',['RC','PR','LO']]
+];
+const LIP_CODE_NAMES={ADD:'Addition',SUB:'Subtraction',MUL:'Multiplication',DIV:'Division',PR:'PreRequisites',LO:'LearningOutcomes',SP:'Speaking',ORF:'Oral Reading Fluency',RC:'Reading Comprehension',WR:'Writing'};
+function lipEnsure(){
+  db.lip=db.lip||{};
+  /* Older builds stored one subject only, directly under the phase name: keep that data under "Legacy" (not shown). */
+  const oldPh=LIP_PHASES.map(x=>x[0]).filter(p=>db.lip[p]);
+  if(oldPh.length){ db.lip.Legacy=db.lip.Legacy||{}; oldPh.forEach(p=>{ db.lip.Legacy[p]=db.lip[p]; delete db.lip[p]; }); }
+  LIP_SUBJECTS.forEach(([n])=>{ db.lip[n]=db.lip[n]||{}; LIP_PHASES.forEach(([p])=>{ db.lip[n][p]=db.lip[n][p]||{}; }); });
+}
+function lipInfo(subj){ return LIP_SUBJECTS.find(x=>x[0]===subj)||LIP_SUBJECTS[0]; }
+function lipCodes(subj){ return lipInfo(subj)[2]; }
+function lipGet(subj,phase,sid,k){ const r=((db.lip[subj]||{})[phase]||{})[sid]; return !!(r&&r[k]); }
+function setLip(sid,k,on){
+  lipEnsure();
+  const c=S.lipCtx;
+  const bucket=db.lip[c.subj][c.phase];
+  bucket[sid]=bucket[sid]||[];
+  bucket[sid][k]=!!on;
+  save();
+  lipRefreshSummary();
+}
+function lipSaveNow(){ save(); lipRefreshSummary(); toast('Saved · '+S.lipCtx.subj+' · '+S.lipCtx.phase+' · '+S.lipCtx.cls+(S.lipCtx.sec?' '+S.lipCtx.sec:'')); }
+/* Percent of the class (Active students) who have a tick for the competency in a phase. */
+function lipPct(list,subj,phase,k){
+  if(!list.length) return null;
+  const bucket=(db.lip[subj]||{})[phase]||{};
+  if(!list.some(s=>bucket[s.id])) return null;
+  const n=list.filter(s=>lipGet(subj,phase,s.id,k)).length;
+  return Math.round(n/list.length*100);
+}
+function lipSummaryHTML(list,subj){
+  const codes=lipCodes(subj);
+  const head=`<tr><th>Competency</th>${LIP_PHASES.map(([p,te])=>`<th>${p} %<br><small class="muted">${te}</small></th>`).join('')}<th>Change (Endline − Baseline)</th></tr>`;
+  const rows=codes.map((code,k)=>{
+    const pcts=LIP_PHASES.map(([p])=>lipPct(list,subj,p,k));
+    const chg=(pcts[0]===null||pcts[2]===null)?'—':((pcts[2]-pcts[0])>=0?'+':'')+(pcts[2]-pcts[0]);
+    return `<tr><td><b>${esc(code)}</b> <small class="muted">${esc(LIP_CODE_NAMES[code]||'')}</small></td>${pcts.map(x=>`<td class="num">${x===null?'—':x+'%'}</td>`).join('')}<td class="num">${chg}</td></tr>`;
+  }).join('');
+  return `<table><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+function lipList(cls,sec){
+  if(!cls) return [];
+  if(sec) return studentsIn(cls,sec);
+  return secsFor(cls).flatMap(x=>studentsIn(cls,x)).sort(sortStu);
+}
+function lipRefreshSummary(){
+  const el=document.getElementById('lipSummary'); if(!el) return;
+  el.innerHTML=lipSummaryHTML(lipList(S.lipCtx.cls,S.lipCtx.sec),S.lipCtx.subj);
+}
+/* CSV for one class: one row per student, columns = Phase_Competency for every test of the chosen subject. */
+function lipCSV(subj,cls,sec){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const codes=lipCodes(subj), list=lipList(cls,sec);
+  const head=['Class','Section','Admission No','PEN','Student Name'];
+  LIP_PHASES.forEach(([p])=>codes.forEach(c=>head.push(p+'_'+c)));
+  const rows=[head.map(q).join(',')];
+  list.forEach(s=>{
+    const row=[cls,s.section,s.admNo||'',s.pen||'',s.name];
+    LIP_PHASES.forEach(([p])=>codes.forEach((c,k)=>row.push(lipGet(subj,p,s.id,k)?'Y':'N')));
+    rows.push(row.map(q).join(','));
+  });
+  const sumRow=['Class %','','','',''];
+  LIP_PHASES.forEach(([p])=>codes.forEach((c,k)=>{ const v=lipPct(list,subj,p,k); sumRow.push(v===null?'':v+'%'); }));
+  rows.push(sumRow.map(q).join(','));
+  return rows.join('\r\n');
+}
+function lipDownload(subj){
+  const c=S.lipCtx;
+  if(!c.cls){ toast('Select a class first',true); return; }
+  downloadFile(`LIP_${subj}_${c.cls}${c.sec?'-'+c.sec:''}.csv`,'﻿'+lipCSV(subj,c.cls,c.sec),'text/csv');
+}
+/* One file for all subjects of a class, with every test for every competency. */
+function lipDownloadAll(){
+  const c=S.lipCtx;
+  if(!c.cls){ toast('Select a class first',true); return; }
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const list=lipList(c.cls,c.sec);
+  const head=['Class','Section','Admission No','PEN','Student Name'];
+  LIP_SUBJECTS.forEach(([n])=>LIP_PHASES.forEach(([p])=>lipCodes(n).forEach(code=>head.push(n+'_'+p+'_'+code))));
+  const rows=[head.map(q).join(',')];
+  list.forEach(s=>{
+    const row=[c.cls,s.section,s.admNo||'',s.pen||'',s.name];
+    LIP_SUBJECTS.forEach(([n])=>LIP_PHASES.forEach(([p])=>lipCodes(n).forEach((code,k)=>row.push(lipGet(n,p,s.id,k)?'Y':'N'))));
+    rows.push(row.map(q).join(','));
+  });
+  downloadFile(`LIP_All_${c.cls}${c.sec?'-'+c.sec:''}.csv`,'﻿'+rows.join('\r\n'),'text/csv');
+}
+function vLip(){
+  lipEnsure();
+  S.lipCtx=S.lipCtx||{cls:'',sec:'',phase:'Baseline',subj:'Maths'};
+  if(!S.lipCtx.subj) S.lipCtx.subj='Maths';
+  const c=S.lipCtx, codes=lipCodes(c.subj);
+  const list=lipList(c.cls,c.sec);
+  const subjBtns=LIP_SUBJECTS.map(([n,te])=>`<button class="btn sm ${c.subj===n?'acc':'ghost'}" onclick="ctxSet('lipCtx','subj','${n}')">${n} · ${te} <small>(${lipCodes(n).length})</small></button>`).join(' ');
+  const phaseBtns=LIP_PHASES.map(([p,te])=>`<button class="btn sm ${c.phase===p?'acc':'ghost'}" onclick="ctxSet('lipCtx','phase','${p}')">${p} · ${te}</button>`).join(' ');
+  const headCells=codes.map(n=>`<th title="${esc(LIP_CODE_NAMES[n]||'')}" style="font-size:11px;padding:5px 1px;text-align:center">${esc(n)}</th>`).join('');
+  const rows=list.map(s=>{
+    const ticks=codes.map((n,k)=>`<td style="text-align:center;padding:4px 0;width:12%"><input type="checkbox" ${lipGet(c.subj,c.phase,s.id,k)?'checked':''} onchange="setLip('${s.id}',${k},this.checked)" style="width:20px;height:20px;margin:0"></td>`).join('');
+    return `<tr><td style="text-align:left;font-size:12px;padding:5px 3px;word-break:break-word">${esc(s.name)}<br><small class="muted">(${esc(s.pen||s.admNo||'—')})</small></td>${ticks}</tr>`;
+  }).join('');
+  return `
+  <div class="card no-print"><h2>LIP Tracker · Baseline / Midline / Endline</h2>
+    <p class="muted">Choose the subject, class and test, then tick each competency the student has achieved. Ticks are saved as you tap. Maths has 6 competencies, English and Hindi have 4, and other subjects have 3.</p>
+    <div class="row" style="margin:8px 0;flex-wrap:wrap;gap:6px">${subjBtns}</div>
+    <div class="fields">
+      ${sel('Class','ctxSet(\'lipCtx\',\'cls\',this.value)',['VI','VII','VIII','IX','X'],c.cls,'-- Class --')}
+      ${c.cls?sel('Section','ctxSet(\'lipCtx\',\'sec\',this.value)',secOpts(c.cls),c.sec,'All sections'):''}
+    </div>
+    <div class="row" style="margin:12px 0;flex-wrap:wrap;gap:6px">${phaseBtns}</div>
+    <div class="row no-print" style="gap:6px;flex-wrap:wrap">
+      <button class="btn ghost" onclick="lipDownload('${c.subj}')">⬇ Download ${esc(c.subj)} CSV</button>
+      <button class="btn ghost" onclick="lipDownloadAll()">⬇ Download all subjects CSV</button>
+    </div>
+  </div>
+  <div class="card"><h2>${esc(c.subj)} · ${esc(c.phase)} — ${c.cls?esc(c.cls)+(c.sec?' '+esc(c.sec):''):'select a class'}</h2>
+    ${!c.cls?'<p class="muted">Select a class to start.</p>':list.length?`
+    <div><table style="width:100%;table-layout:fixed;border-collapse:collapse"><thead><tr><th style="width:40%;text-align:left;font-size:12px;padding:5px 3px">Student Name &amp; ID</th>${headCells}</tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="row no-print" style="margin-top:12px"><button class="btn acc" onclick="lipSaveNow()">💾 Save ${esc(c.phase)} result</button></div>`:'<p class="muted">No active students in this class.</p>'}
+  </div>
+  <div class="card"><h2>LIP summary · ${esc(c.subj)} (all three tests)</h2>
+    <div id="lipSummary" style="overflow-x:auto">${lipSummaryHTML(list,c.subj)}</div>
+    <div class="row no-print" style="margin-top:10px"><button class="btn ghost" onclick="zphsPrint()">🖨 Print</button></div>
+  </div>`;
+}
+
+/* ==================== TEACHERS (staff details and Teacher IDs) ==================== */
+/* Storage: db.teachers = [{id, teacherId, name, nameTe, father, gender, dob, designation, subjects, classes, sections,
+   medium, qualification, joining, mobile, email, aadhaar, status, remarks, createdAt}]
+   Teacher ID (e.g. ZPHS-T001) is created only when the user presses "Create ID", like admission numbers. */
+const TCH_DESIG=['HM','SA','SGT','PET','Language Pandit','Clerk','Part-time Instructor','Other'];
+const TCH_STATUS=['Active','Transferred','Retired','Removed'];
+const TCH_FIELDS=[
+  ['name','Name (English) *','text'],
+  ['nameTe','Name (Telugu)','text'],
+  ['father','Father / Husband name','text'],
+  ['gender','Gender','sel',[['M','Male'],['F','Female'],['T','Transgender']]],
+  ['dob','Date of birth','date'],
+  ['designation','Designation','sel',TCH_DESIG],
+  ['subjects','Subject(s) taught','text'],
+  ['classes','Classes handled (e.g. VI, VII)','text'],
+  ['sections','Sections handled (e.g. A, B)','text'],
+  ['medium','Medium','sel',[['Telugu','Telugu'],['English','English']]],
+  ['qualification','Qualification','text'],
+  ['joining','Date of joining','date'],
+  ['mobile','Mobile (10 digits)','tel'],
+  ['email','Email','email'],
+  ['aadhaar','Aadhaar (12 digits)','text'],
+  ['status','Status','sel',TCH_STATUS],
+  ['remarks','Remarks','text']
+];
+function tchEnsure(){ db.teachers=db.teachers||[]; db.seq=db.seq||{}; db.seq.tch=db.seq.tch||0; }
+function tchNewId(){ tchEnsure(); db.seq.tch++; return 'ZPHS-T'+String(db.seq.tch).padStart(3,'0'); }
+function tchCreateId(id){
+  tchEnsure();
+  const t=db.teachers.find(x=>x.id===id); if(!t) return;
+  if(t.teacherId){ toast('ID already created: '+t.teacherId); return; }
+  t.teacherId=tchNewId(); save(); toast('Teacher ID created: '+t.teacherId); render();
+}
+function tchOpen(id){ S.tchMode='form'; S.tchEdit=id||null; render(); }
+function tchRemove(id){
+  const t=db.teachers.find(x=>x.id===id); if(!t) return;
+  if(!confirm('Mark '+t.name+' as Removed? Their record is kept.')) return;
+  t.status='Removed'; save(); toast('Marked as Removed'); render();
+}
+function tchSave(e){
+  e.preventDefault();
+  const f=e.target, v={};
+  TCH_FIELDS.forEach(([k])=>{ v[k]=((f.elements[k]&&f.elements[k].value)||'').trim(); });
+  if(!v.name){ toast('Name is required',true); return false; }
+  if(v.mobile && !/^\d{10}$/.test(v.mobile)){ toast('Mobile must be 10 digits',true); return false; }
+  if(v.aadhaar && !/^\d{12}$/.test(v.aadhaar)){ toast('Aadhaar must be 12 digits',true); return false; }
+  tchEnsure();
+  if(S.tchEdit){
+    const t=db.teachers.find(x=>x.id===S.tchEdit);
+    if(t) Object.assign(t,v);
+  } else {
+    db.teachers.push(Object.assign({id:'tch'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),teacherId:'',createdAt:today()},v));
+  }
+  save(); S.tchMode='list'; S.tchEdit=null; toast('Teacher details saved'); render();
+  return false;
+}
+function tchForm(){
+  tchEnsure();
+  const t=S.tchEdit?db.teachers.find(x=>x.id===S.tchEdit):null;
+  const val=k=>t?(t[k]||''):'';
+  const fields=TCH_FIELDS.map(([k,label,type,list])=>{
+    if(type==='sel') return `<div><label>${esc(label)}</label><select name="${k}"><option value="">-- select --</option>${list.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o]; return `<option value="${esc(v)}" ${val(k)===v?'selected':''}>${esc(l)}</option>`;}).join('')}</select></div>`;
+    return `<div><label>${esc(label)}</label><input name="${k}" type="${type==='tel'?'tel':type==='date'?'date':type==='email'?'email':'text'}" value="${esc(val(k))}" ${type==='tel'?'maxlength="10"':''}></div>`;
+  }).join('');
+  const idLine=t?(t.teacherId?`<p><b>Teacher ID:</b> ${esc(t.teacherId)}</p>`:`<p><button type="button" class="btn acc" onclick="tchCreateId('${t.id}')">🆔 Create Teacher ID</button></p>`):'<p class="muted">Teacher ID will be created after you save and press “Create Teacher ID”.</p>';
+  return `<div class="card"><h2>${t?'Edit teacher':'Add teacher'}</h2>
+    ${idLine}
+    <form onsubmit="return tchSave(event)" novalidate>
+      <div class="fields">${fields}</div>
+      <div class="row" style="margin-top:12px;gap:8px"><button class="btn acc" type="submit">💾 Save</button><button class="btn ghost" type="button" onclick="S.tchMode='list';S.tchEdit=null;render()">Cancel</button></div>
+    </form></div>`;
+}
+function tchCSV(list){
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const head=['Teacher ID','Name','Name (Telugu)','Father / Husband','Gender','DOB','Designation','Subjects','Classes','Sections','Medium','Qualification','Joining','Mobile','Email','Status','Remarks'];
+  const rows=list.map(t=>[t.teacherId,t.name,t.nameTe,t.father,t.gender,t.dob,t.designation,t.subjects,t.classes,t.sections,t.medium,t.qualification,t.joining,t.mobile,t.email,t.status,t.remarks].map(q).join(','));
+  return [head.map(q).join(',')].concat(rows).join('\r\n');
+}
+function tchDownload(){
+  tchEnsure();
+  downloadFile('ZPHS_Teachers.csv','﻿'+tchCSV(db.teachers),'text/csv');
+}
+function vTeachers(){
+  tchEnsure();
+  if(!S.tchMode) S.tchMode='list';
+  if(S.tchMode==='form') return tchForm();
+  const q=(S.tchQ||'').trim().toLowerCase();
+  const list=db.teachers.filter(t=>(!S.tchStatus||t.status===S.tchStatus)&&(!q||[t.name,t.nameTe,t.teacherId,t.subjects,t.mobile,t.designation].some(x=>String(x||'').toLowerCase().includes(q))))
+    .sort((a,b)=>String(a.teacherId||'~').localeCompare(String(b.teacherId||'~'))||a.name.localeCompare(b.name));
+  const active=db.teachers.filter(t=>t.status==='Active').length;
+  const rows=list.map(t=>`<tr>
+      <td>${t.teacherId?`<b>${esc(t.teacherId)}</b>`:`<button class="btn sm acc" onclick="tchCreateId('${t.id}')">Create ID</button>`}</td>
+      <td>${esc(t.name)}${t.nameTe?`<br><small class="muted">${esc(t.nameTe)}</small>`:''}</td>
+      <td>${esc(t.designation||'')}</td>
+      <td>${esc(t.subjects||'')}</td>
+      <td>${esc(t.classes||'')}${t.sections?' ('+esc(t.sections)+')':''}</td>
+      <td>${esc(t.mobile||'')}</td>
+      <td>${esc(t.status||'Active')}</td>
+      <td class="no-print" style="white-space:nowrap"><button class="btn sm ghost" onclick="tchOpen('${t.id}')">Edit</button> ${t.status!=='Removed'?`<button class="btn sm ghost" onclick="tchRemove('${t.id}')">Remove</button>`:''}</td>
+    </tr>`).join('');
+  return tchImportHTML()+`
+  <div class="card no-print"><h2>Teachers · ఉపాధ్యాయులు</h2>
+    <p class="muted">Add each teacher's details, then press “Create Teacher ID” to give them an ID (ZPHS-T001, ZPHS-T002 …). Active teachers: <b>${active}</b> · Total records: <b>${db.teachers.length}</b></p>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button class="btn acc" onclick="tchOpen(null)">➕ Add teacher</button>
+      <button class="btn ghost" onclick="tchDownload()">⬇ Download teachers CSV</button>
+      <button class="btn ghost" onclick="tchCreateAll()">🆔 Create IDs for all</button>
+      <button class="btn ghost" onclick="zphsPrint()">🖨 Print</button>
+    </div>
+    <div class="fields" style="margin-top:12px">
+      <div><label>Search</label><input value="${esc(S.tchQ||'')}" oninput="S.tchQ=this.value;render()" placeholder="Name, ID, subject, mobile"></div>
+      <div><label>Status</label><select onchange="S.tchStatus=this.value;render()"><option value="">All</option>${TCH_STATUS.map(s=>`<option ${S.tchStatus===s?'selected':''}>${s}</option>`).join('')}</select></div>
+    </div>
+  </div>
+  <div class="card"><h2>Teacher list (${list.length})</h2>
+    ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th>Teacher ID</th><th>Name</th><th>Designation</th><th>Subjects</th><th>Classes</th><th>Mobile</th><th>Status</th><th class="no-print"></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="muted">No teachers yet. Press “Add teacher”.</p>'}
+  </div>`;
+}
+
+/* ==================== TEACHER IMPORT (UDISE+ staff Excel) ==================== */
+/* Reads the UDISE+ staff list (.xlsx / .csv / .docx). Shows a preview first; nothing is saved until "Confirm import".
+   Every UDISE column is kept in teacher.udise (so no information is lost), and the main fields are copied to the form. */
+const tnk=s=>String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'');
+const TCH_IMP={
+  staffname:'name', statestaffcode:'stateCode', staffnationalcode:'natCode', gender:'gender', dob:'dob',
+  mobile:'mobile', email:'email', academicqualification:'qualification', professionalqualification:'profQual',
+  dojpresentschool:'joining', mainsubtaught1:'sub1', mainsubtaught2:'sub2', classtaught:'classes', aadhaarverified:'aadhaarVerified'
+};
+function tchGender(v){
+  const g=String(v==null?'':v).trim().toUpperCase();
+  if(g==='1'||g.startsWith('M')) return 'M';
+  if(g==='2'||g.startsWith('F')) return 'F';
+  if(g==='3'||g.startsWith('T')) return 'T';
+  return '';
+}
+function tchParseUdise(grid){
+  let hr=-1;
+  for(let r=0;r<Math.min(grid.length,30);r++){
+    if((grid[r]||[]).some(c=>tnk(c)==='staffname')){ hr=r; break; }
+  }
+  if(hr<0) throw new Error('This file does not look like the UDISE+ staff list (no "Staff_Name" column).');
+  const headers=grid[hr].map(h=>String(h==null?'':h).trim());
+  const recs=[];
+  for(let r=hr+1;r<grid.length;r++){
+    const row=grid[r]||[];
+    if(!row.some(c=>String(c==null?'':c).trim()!=='')) continue;
+    const raw={};
+    headers.forEach((h,ci)=>{ if(h) raw[h]=row[ci]==null?'':String(row[ci]).trim(); });
+    const m={};
+    headers.forEach((h,ci)=>{ const f=TCH_IMP[tnk(h)]; if(f&&!m[f]) m[f]=row[ci]; });
+    const name=String(m.name||'').trim();
+    if(!name) continue;
+    const rec={
+      name:name.replace(/\s+/g,' '),
+      stateCode:String(m.stateCode==null?'':m.stateCode).trim(),
+      teacherId:String(m.stateCode==null?'':m.stateCode).trim(),
+      gender:tchGender(m.gender),
+      dob:xlDate(m.dob)||'',
+      mobile:cleanVal('mobile',m.mobile),
+      email:String(m.email==null?'':m.email).trim(),
+      qualification:[m.qualification,m.profQual].map(x=>String(x==null?'':x).trim()).filter(Boolean).join(' / '),
+      joining:xlDate(m.joining)||'',
+      subjects:[m.sub1,m.sub2].map(x=>String(x==null?'':x).trim().replace(/^\d+\s*-\s*/,'')).filter(Boolean).join(', '),
+      classes:String(m.classes==null?'':m.classes).trim(),
+      aadhaarVerified:String(m.aadhaarVerified==null?'':m.aadhaarVerified).trim(),
+      udise:raw
+    };
+    recs.push(rec);
+  }
+  return recs;
+}
+function tchFindExisting(rec){
+  tchEnsure();
+  if(rec.stateCode){
+    const x=db.teachers.find(t=>t.udise&&String(t.udise.State_Staff_Code||'').trim()===rec.stateCode);
+    if(x) return x;
+  }
+  const key=rec.name.toUpperCase();
+  return db.teachers.find(t=>t.name.toUpperCase()===key&&(!t.dob||!rec.dob||t.dob===rec.dob)) || null;
+}
+async function tchImportPreview(input){
+  const file=input.files&&input.files[0]; if(!file) return;
+  try{
+    const grid=await readGrid(file);
+    const recs=tchParseUdise(grid);
+    const plan=recs.map(rec=>{ const ex=tchFindExisting(rec); return {rec,action:ex?'Update':'New',existingId:ex?ex.id:null}; });
+    S.tchImportPlan={file:file.name,items:plan};
+    render();
+  }catch(e){ toast(e.message||'Could not read the file',true); }
+  input.value='';
+}
+function tchImportConfirm(){
+  const p=S.tchImportPlan; if(!p) return;
+  tchEnsure();
+  let added=0, updated=0;
+  p.items.forEach(it=>{
+    if(it.action==='Update'){
+      const t=db.teachers.find(x=>x.id===it.existingId);
+      if(t){ const keepId=it.rec.teacherId||t.teacherId; Object.assign(t,it.rec,{teacherId:keepId}); updated++; }
+    } else {
+      db.teachers.push(Object.assign({id:'tch'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),status:'Active',createdAt:today()},it.rec));
+      added++;
+    }
+  });
+  S.tchImportPlan=null;
+  save(); render();
+  toast('Imported: '+added+' new, '+updated+' updated. Press “Create IDs for all” to give IDs.');
+}
+function tchImportCancel(){ S.tchImportPlan=null; render(); }
+function tchCreateAll(){
+  tchEnsure();
+  let n=0;
+  db.teachers.forEach(t=>{ if(!t.teacherId&&t.status!=='Removed'){ t.teacherId=tchNewId(); n++; } });
+  save(); render();
+  toast(n?n+' Teacher ID(s) created':'Everyone already has an ID');
+}
+function tchImportHTML(){
+  const p=S.tchImportPlan;
+  const up=`<div class="card no-print"><h2>Import from UDISE+ staff Excel</h2>
+    <p class="muted">Download the staff list from UDISE+ as Excel (.xlsx) and choose it here. You will see a preview first; nothing is saved until you press Confirm. Existing teachers (same State Staff Code, or same name and DOB) are updated and keep their Teacher ID.</p>
+    <input type="file" accept=".xlsx,.xls,.csv,.docx" onchange="tchImportPreview(this)" style="margin-top:8px">
+  </div>`;
+  if(!p) return up;
+  const rows=p.items.map(it=>`<tr><td>${it.action==='New'?'<b>New</b>':'Update'}</td><td>${esc(it.rec.name)}</td><td>${esc(it.rec.gender)}</td><td>${esc(it.rec.dob)}</td><td>${esc(it.rec.subjects)}</td><td>${esc(it.rec.classes)}</td><td>${esc(it.rec.mobile)}</td></tr>`).join('');
+  const nNew=p.items.filter(i=>i.action==='New').length, nUpd=p.items.length-nNew;
+  return up+`<div class="card no-print"><h2>Preview: ${esc(p.file)}</h2>
+    <p><b>${p.items.length}</b> teachers found · <b>${nNew}</b> new · <b>${nUpd}</b> to update</p>
+    ${p.items.length?`<div style="overflow-x:auto"><table><thead><tr><th>Action</th><th>Name</th><th>Gender</th><th>DOB</th><th>Subjects</th><th>Classes</th><th>Mobile</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="muted">No teacher rows found.</p>'}
+    <div class="row" style="margin-top:12px;gap:8px"><button class="btn acc" onclick="tchImportConfirm()" ${p.items.length?'':'disabled'}>✅ Confirm import</button><button class="btn ghost" onclick="tchImportCancel()">Cancel</button></div>
+  </div>`;
+}
+
+/* ==================== TEACHER ID CARDS (printable, front and back) ==================== */
+/* Each card is the standard credit-card size (85.6 x 54 mm). The print sheet puts front and back side by side, 4 teachers per A4 page.
+   Photos are stored on the teacher record as small JPEG data (t.photo). */
+const ID_SCHOOL_EN='Zilla Parishad High School, Maganoor';
+const ID_SCHOOL_TE='జిల్లా పరిషత్ ఉన్నత పాఠశాల, మాగనూర్';
+const ID_ADDRESS='Narayanpet District, Telangana';
+function zphsPrint(){
+  if(window.ZPHS_NATIVE && typeof ZPHS_NATIVE.printPage==='function'){ ZPHS_NATIVE.printPage(); return; }
+  window['print']();
+}
+function idValidTill(){
+  const y=parseInt(String((db.settings||{}).academicYear||'').slice(0,4),10);
+  return y?('31-Mar-'+(y+1)):'';
+}
+function idFront(t){
+  const photo=t.photo
+    ?`<img src="${t.photo}" style="width:100%;height:100%;object-fit:cover">`
+    :`<span style="font-size:7pt;color:#64748b;text-align:center;padding:2mm">Photo</span>`;
+  return `<div class="idc" style="width:85.6mm;height:54mm;box-sizing:border-box;border-radius:3mm;overflow:hidden;background:#fff;border:0.3mm solid #94a3b8;display:flex;flex-direction:column;font-family:Arial,'Noto Sans Telugu',sans-serif;color:#0f172a">
+    <div style="background:#0b4f8a;color:#fff;padding:1.8mm 2.5mm;display:flex;align-items:center;gap:2mm">
+      <div style="width:7mm;height:7mm;border-radius:50%;background:#fff;color:#0b4f8a;font-weight:700;font-size:5pt;display:flex;align-items:center;justify-content:center;flex:none">ZPHS</div>
+      <div style="line-height:1.15"><div style="font-weight:700;font-size:6.6pt">${esc(ID_SCHOOL_EN)}</div><div style="font-size:6pt">${esc(ID_SCHOOL_TE)}</div></div>
+    </div>
+    <div style="background:#e0f2fe;color:#0b4f8a;font-weight:700;font-size:5.6pt;letter-spacing:.3mm;text-align:center;padding:.6mm">STAFF IDENTITY CARD · ఉపాధ్యాయ గుర్తింపు కార్డు</div>
+    <div style="flex:1;display:flex;gap:2.5mm;padding:2mm 2.5mm">
+      <div style="width:17mm;height:21mm;border:0.2mm solid #94a3b8;border-radius:1mm;overflow:hidden;flex:none;display:flex;align-items:center;justify-content:center;background:#f1f5f9">${photo}</div>
+      <div style="flex:1;min-width:0;font-size:6.6pt;line-height:1.4">
+        <div style="font-size:8.4pt;font-weight:700;color:#0b4f8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.name)}</div>
+        ${t.nameTe?`<div style="font-size:7pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t.nameTe)}</div>`:''}
+        <div><b>ID:</b> <span style="font-weight:700;font-size:7.4pt">${esc(t.teacherId)}</span></div>
+        <div><b>Designation:</b> ${esc(t.designation||'Teacher')}</div>
+        <div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>Subjects:</b> ${esc(t.subjects||'-')}</div>
+        <div><b>Mobile:</b> ${esc(t.mobile||'-')}</div>
+      </div>
+    </div>
+    <div style="background:#0b4f8a;color:#fff;font-size:5.6pt;padding:.8mm 2.5mm;display:flex;justify-content:space-between">
+      <span>Valid till: ${esc(idValidTill()||'____')}</span><span>Principal’s signature</span>
+    </div>
+  </div>`;
+}
+function idBack(t){
+  return `<div class="idc" style="width:85.6mm;height:54mm;box-sizing:border-box;border-radius:3mm;overflow:hidden;background:#fff;border:0.3mm solid #94a3b8;display:flex;flex-direction:column;font-family:Arial,'Noto Sans Telugu',sans-serif;color:#0f172a">
+    <div style="background:#0b4f8a;color:#fff;font-size:6pt;font-weight:700;padding:1.4mm 2.5mm">${esc(ID_SCHOOL_EN)}</div>
+    <div style="flex:1;padding:2.2mm 2.5mm;font-size:6.2pt;line-height:1.45">
+      <div>This card is the property of the school. It must be worn during school duty.</div>
+      <div style="margin-top:1mm">ఈ కార్డు పాఠశాల ఆస్తి. విధి సమయంలో ధరించాలి.</div>
+      <div style="margin-top:1.5mm"><b>Teacher ID:</b> ${esc(t.teacherId)} &nbsp; <b>Blood group:</b> ____</div>
+      <div style="margin-top:1mm"><b>Emergency contact:</b> ______________________</div>
+      <div style="margin-top:1mm">If found, please return to: ${esc(ID_SCHOOL_EN)}, ${esc(ID_ADDRESS)}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:3.5mm;font-size:5.8pt">
+        <span>Holder’s signature ____________</span><span>Principal ____________</span>
+      </div>
+    </div>
+    <div style="background:#e0f2fe;color:#0b4f8a;font-size:5.4pt;text-align:center;padding:.8mm">ZPHS Maganoor · Narayanpet District</div>
+  </div>`;
+}
+function idEnsureStyle(){
+  if(document.getElementById('idCardStyle')) return;
+  const st=document.createElement('style'); st.id='idCardStyle';
+  st.textContent='@media print{ body *{visibility:hidden!important} #idSheet, #idSheet *{visibility:visible!important} #idSheet{position:absolute;left:0;top:0;width:190mm;margin:0;padding:0} @page{size:A4;margin:10mm} #idSheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact} #idSheet .idRow{page-break-inside:avoid} }';
+  document.head.appendChild(st);
+}
+function idSelected(){
+  const all=db.teachers.filter(t=>t.teacherId&&t.status!=='Removed').sort((a,b)=>a.teacherId.localeCompare(b.teacherId));
+  if(!S.idSel) S.idSel=all.map(t=>t.id);
+  return all.filter(t=>S.idSel.includes(t.id));
+}
+function idToggle(id){
+  const all=db.teachers.filter(t=>t.teacherId&&t.status!=='Removed').map(t=>t.id);
+  if(!S.idSel) S.idSel=all.slice();
+  S.idSel=S.idSel.includes(id)?S.idSel.filter(x=>x!==id):S.idSel.concat([id]);
+  render();
+}
+function idPrintOne(id){
+  S.idSel=[id];
+  render();
+  setTimeout(zphsPrint,200);
+}
+function idSelAll(on){
+  S.idSel=on?db.teachers.filter(t=>t.teacherId&&t.status!=='Removed').map(t=>t.id):[];
+  render();
+}
+function idPhotoPick(input,id){
+  const f=input.files&&input.files[0]; if(!f) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const W=240,H=290, c=document.createElement('canvas'); c.width=W; c.height=H;
+      const ctx=c.getContext('2d');
+      const s=Math.max(W/img.width,H/img.height);
+      const w=img.width*s, h=img.height*s;
+      ctx.drawImage(img,(W-w)/2,(H-h)/2,w,h);
+      const t=db.teachers.find(x=>x.id===id);
+      if(t){ t.photo=c.toDataURL('image/jpeg',0.8); save(); toast('Photo saved'); render(); }
+    };
+    img.onerror=()=>toast('Could not read this image',true);
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+  input.value='';
+}
+function idRemovePhoto(id){
+  const t=db.teachers.find(x=>x.id===id); if(!t) return;
+  delete t.photo; save(); render();
+}
+function vIdCards(){
+  tchEnsure();
+  idEnsureStyle();
+  const all=db.teachers.filter(t=>t.teacherId&&t.status!=='Removed').sort((a,b)=>a.teacherId.localeCompare(b.teacherId));
+  const sel=idSelected();
+  const list=all.map(t=>`<tr>
+      <td><input type="checkbox" ${sel.includes(t)?'checked':''} onchange="idToggle('${t.id}')" style="width:20px;height:20px"></td>
+      <td><b>${esc(t.teacherId)}</b></td>
+      <td>${esc(t.name)}</td>
+      <td>${t.photo?`<img src="${t.photo}" style="width:34px;height:40px;object-fit:cover;border-radius:4px;vertical-align:middle">`:'<span class="muted">No photo</span>'}</td>
+      <td class="no-print" style="white-space:nowrap"><button class="btn sm acc" onclick="idPrintOne('${t.id}')">🖨 Print card</button> <label class="btn sm ghost" style="cursor:pointer">📷 ${t.photo?'Change':'Add'} photo<input type="file" accept="image/*" style="display:none" onchange="idPhotoPick(this,'${t.id}')"></label>${t.photo?` <button class="btn sm ghost" onclick="idRemovePhoto('${t.id}')">Remove</button>`:''}</td>
+    </tr>`).join('');
+  const sheet=sel.map(t=>`<div class="idRow" style="display:flex;gap:6mm;margin-bottom:6mm;justify-content:flex-start">${idFront(t)}${idBack(t)}</div>`).join('');
+  return `
+  <div class="card no-print"><h2>ID Cards · గుర్తింపు కార్డులు</h2>
+    <p class="muted">Teachers who have a Teacher ID appear here. Tick the teachers to print, add their photo, then press Print. On the phone, the print dialog opens; choose a printer or “Save as PDF”. Print on card stock and cut along the edges.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <button class="btn acc" onclick="zphsPrint()" ${sel.length?'':'disabled'}>🖨 Print ${sel.length} card set(s) (A4)</button>
+      <button class="btn ghost" onclick="idSelAll(true)">Select all</button>
+      <button class="btn ghost" onclick="idSelAll(false)">Clear</button>
+    </div>
+  </div>
+  <div class="card no-print">${all.length?`<div style="overflow-x:auto"><table><thead><tr><th></th><th>Teacher ID</th><th>Name</th><th>Photo</th><th class="no-print"></th></tr></thead><tbody>${list}</tbody></table></div>`:'<p class="muted">No Teacher IDs yet. Go to Teachers → “Create IDs for all” first.</p>'}</div>
+  <div class="card" style="overflow-x:auto"><h2 class="no-print">Print preview</h2>
+    <div id="idSheet" style="padding:4mm 0">${sheet||'<p class="muted no-print">Select at least one teacher.</p>'}</div>
+  </div>`;
+}
+
+/* ==================== UDISE+ / EXCEL / CSV IMPORT ==================== */
+const IMPORT_MAP=[
+  ['admNo',['admissionno','admno','admissionnumber','admnumber','admnno','admn','admissionnoadmn','admnnumber']],
+  ['name',['studentname','nameofthestudent','nameofstudent','studentsname','name','pupilname','studentnameenglish']],
+  ['nameTe',['nametelugu','studentnametelugu','nameintelugu','studentnamete','telugunamestudent']],
+  ['fatherName',['fathername','fathersname','father']],
+  ['motherName',['mothername','mothersname','mother']],
+  ['guardianName',['guardianname','guardian']],
+  ['dob',['dateofbirth','dob','birthdate']],
+  ['gender',['gender','sex']],
+  ['aadhaar',['aadhaar','aadhar','aadhaarno','aadhaarnumber','aadharnumber','aadhaaruid']],
+  ['apaar',['apaar','apaarid','apaarno','apaaridno','apaarnumber','apaaridnumber']],
+  ['stateCode',['studentstatecode','statecode','stateid']],
+  ['nativeVillage',['nativevillage','nativeplace','nativevillageofstudent']],
+  ['distanceToSchool',['distancetoschool','distancefromnativevillagetoschool','distancekm','distanceinkm']],
+  ['pen',['pen','pennumber','penno','studentpen','studentpennumber','penid','pennumberstudent']],
+  ['udiseStuId',['udisestudentid','udisestuid','studentudiseid']],
+  ['category',['socialcategory','category','castecategory','socialgroup']],
+  ['casteName',['castename','caste']],
+  ['religion',['religion']],
+  ['motherTongue',['mothertongue']],
+  ['bpl',['bpl','bplfamily','bplcard']],
+  ['cwsn',['cwsn','childrenwithspecialneeds','specialneeds']],
+  ['cwsnType',['cwsntype','disabilitytype','typeofdisability']],
+  ['scholarship',['scholarship','scholarshipeligible']],
+  ['class',['class','classname','grade','standard']],
+  ['section',['section','sec']],
+  ['rollNo',['rollno','rollnumber','roll']],
+  ['medium',['medium','mediumofinstruction']],
+  ['admissionDate',['admissiondate','dateofadmission']],
+  ['previousSchool',['previousschool','previousschoolname']],
+  ['mobile',['studentmobile','studentmobileno']],
+  ['parentMobile',['parentmobile','parentmobileno','mobile','mobileno','contactno','contactnumber','fathermobile','guardianmobile','cellno','cellnumber']],
+  ['address',['address','houseno','housenostreet','addressline']],
+  ['village',['village','villagetown']],
+  ['mandal',['mandal']],
+  ['district',['district']],
+  ['pincode',['pincode','pin','postalcode']],
+  ['bankName',['bankname']],
+  ['bankAccount',['accountnumber','bankaccount','bankaccountno','accountno']],
+  ['ifsc',['ifsc','ifsccode']],
+  ['bankHolder',['accountholdername','accountholder']]
+];
+const IMPORT_SYN=new Set(IMPORT_MAP.flatMap(([,l])=>l));
+const normH=s=>String(s??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+
+async function unzipEntries(buf){
+  const u8=new Uint8Array(buf), dv=new DataView(buf);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65557);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0) throw new Error('This is not a valid .xlsx file. Try saving it again from Excel, or use CSV.');
+  const count=dv.getUint16(eocd+10,true), cdOff=dv.getUint32(eocd+16,true);
+  const dec=new TextDecoder('utf-8'), files={};
+  let p=cdOff;
+  for(let i=0;i<count;i++){
+    if(dv.getUint32(p,true)!==0x02014b50) throw new Error('Corrupt Excel file (central directory).');
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true);
+    const lho=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nlen));
+    p+=46+nlen+elen+clen;
+    const lnl=dv.getUint16(lho+26,true), lel=dv.getUint16(lho+28,true);
+    const start=lho+30+lnl+lel;
+    files[name]={method,data:u8.subarray(start,start+csize)};
+  }
+  return files;
+}
+async function inflateRaw(method,data){
+  if(method===0) return data;
+  if(method!==8) throw new Error('Unsupported compression inside the Excel file.');
+  if(typeof DecompressionStream==='undefined')
+    throw new Error('This browser cannot open .xlsx files. In Excel use File → Save As → CSV UTF-8, then import that file.');
+  const cs=new DecompressionStream('deflate-raw');
+  const wr=cs.writable.getWriter(); wr.write(data); wr.close();
+  const rd=cs.readable.getReader(); const chunks=[]; let total=0;
+  for(;;){const {done,value}=await rd.read(); if(done) break; chunks.push(value); total+=value.length;}
+  const out=new Uint8Array(total); let o=0;
+  chunks.forEach(c=>{out.set(c,o); o+=c.length;});
+  return out;
+}
+const xmlDoc=bytes=>new DOMParser().parseFromString(new TextDecoder('utf-8').decode(bytes),'application/xml');
+function colIndex(ref){const m=String(ref).match(/^([A-Z]+)/); let n=0; for(const ch of m[1]) n=n*26+(ch.charCodeAt(0)-64); return n-1;}
+
+async function parseXlsx(buf){
+  const files=await unzipEntries(buf);
+  const get=async n=>files[n]?xmlDoc(await inflateRaw(files[n].method,files[n].data)):null;
+  const wb=await get('xl/workbook.xml');
+  if(!wb) throw new Error('Excel workbook not found inside the file.');
+  const sheet=wb.getElementsByTagName('sheet')[0];
+  if(!sheet) throw new Error('No worksheet found in the Excel file.');
+  const rid=sheet.getAttribute('r:id');
+  let target='xl/worksheets/sheet1.xml';
+  const rels=await get('xl/_rels/workbook.xml.rels');
+  if(rels){
+    const rel=[...rels.getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+    if(rel){target=rel.getAttribute('Target').replace(/^\//,''); if(!target.startsWith('xl/')) target='xl/'+target;}
+  }
+  const sst=await get('xl/sharedStrings.xml');
+  const strings=sst?[...sst.getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const sh=await get(target);
+  if(!sh) throw new Error('Worksheet not found: '+target);
+  const grid=[];
+  [...sh.getElementsByTagName('row')].forEach((rowEl,idx)=>{
+    const rn=+rowEl.getAttribute('r')||idx+1;
+    const arr=grid[rn-1]||[];
+    [...rowEl.getElementsByTagName('c')].forEach(c=>{
+      const col=colIndex(c.getAttribute('r')||'A1');
+      const t=c.getAttribute('t');
+      const vv=c.getElementsByTagName('v')[0];
+      let v='';
+      if(t==='s') v=strings[+(vv?vv.textContent:0)]??'';
+      else if(t==='inlineStr') v=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+      else if(t==='str') v=vv?vv.textContent:'';
+      else if(t==='b') v=!!vv&&vv.textContent==='1';
+      else if(vv&&vv.textContent!==''){const n=Number(vv.textContent); v=isNaN(n)?vv.textContent:n;}
+      arr[col]=v;
+    });
+    grid[rn-1]=arr;
+  });
+  for(let i=0;i<grid.length;i++) if(!grid[i]) grid[i]=[];
+  return grid;
+}
+function parseCSV(text){
+  text=text.replace(/^﻿/,'');
+  const rows=[]; let row=[], f='', q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===','){row.push(f);f='';}
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&text[i+1]==='\n') i++; row.push(f); rows.push(row); row=[]; f=''; }
+    else f+=ch;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+async function readGrid(file){
+  const n=file.name.toLowerCase();
+  if(n.endsWith('.csv')||n.endsWith('.txt')) return parseCSV(await file.text());
+  if(n.endsWith('.docx')) return parseDocx(await file.arrayBuffer());
+  if(n.endsWith('.doc')) throw new Error('Old .doc files are not supported. In Word use Save As → .docx.');
+  if(n.endsWith('.xls')) throw new Error('Old .xls files are not supported. In Excel use Save As → .xlsx or CSV.');
+  return parseXlsx(await file.arrayBuffer());
+}
+/* Word: every top-level table is read row by row; the first row with recognised headings is the header. */
+const childrenNamed=(el,name)=>[...el.childNodes].filter(c=>c.nodeName===name);
+function docxCellText(tc){
+  const ps=[...tc.getElementsByTagName('w:p')];
+  const txt=ps.length
+    ? ps.map(p=>[...p.getElementsByTagName('w:t')].map(t=>t.textContent).join('')).join(' ')
+    : [...tc.getElementsByTagName('w:t')].map(t=>t.textContent).join('');
+  return txt.replace(/\s+/g,' ').trim();
+}
+async function parseDocx(buf){
+  const files=await unzipEntries(buf);
+  const f=files['word/document.xml'];
+  if(!f) throw new Error('This is not a valid Word (.docx) file.');
+  const doc=xmlDoc(await inflateRaw(f.method,f.data));
+  if(doc.getElementsByTagName('parsererror').length) throw new Error('Could not read the Word file. Save it again as .docx and retry.');
+  const tables=[...doc.getElementsByTagName('w:tbl')].filter(t=>t.parentNode&&t.parentNode.nodeName!=='w:tc');
+  const grid=[];
+  tables.forEach(t=>childrenNamed(t,'w:tr').forEach(tr=>grid.push(childrenNamed(tr,'w:tc').map(docxCellText))));
+  if(!grid.length) throw new Error('No table found in the Word file. Make a table with column headings such as Admission No, APAAR, PEN, Student Name, Father Name, Mother Name.');
+  return grid;
+}
+function findHeaderRow(grid){
+  let best=-1,score=0;
+  for(let r=0;r<Math.min(grid.length,25);r++){
+    const sc=(grid[r]||[]).filter(c=>IMPORT_SYN.has(normH(c))).length;
+    if(sc>score){score=sc;best=r;}
+  }
+  return score>=3?best:-1;
+}
+function mapHeaders(headers){
+  const map={}, used=new Set();
+  headers.forEach((h,ci)=>{
+    const n=normH(h);
+    if(!n) return;
+    for(const [field,syns] of IMPORT_MAP){
+      if(!used.has(field)&&syns.includes(n)){map[ci]=field;used.add(field);return;}
+    }
+    if(!used.has('distanceToSchool')&&n.includes('distance')){map[ci]='distanceToSchool';used.add('distanceToSchool');return;}
+    if(!used.has('nativeVillage')&&n.includes('native')){map[ci]='nativeVillage';used.add('nativeVillage');return;}
+  });
+  return map;
+}
+const RM={'6':'VI','7':'VII','8':'VIII','9':'IX','10':'X','VI':'VI','VII':'VII','VIII':'VIII','IX':'IX','X':'X'};
+function normClass(s){return RM[String(s).toUpperCase().replace(/CLASS|STD|GRADE/g,'').trim()]||'';}
+function xlDate(v){
+  if(typeof v==='number'&&v>20000&&v<80000) return new Date(Date.UTC(1899,11,30)+Math.round(v)*86400000).toISOString().slice(0,10);
+  const s=String(v??'').trim();
+  let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m?m[0]:'';
+}
+function cleanVal(field,v){
+  if(v===null||v===undefined) return '';
+  if(field==='dob'||field==='admissionDate') return xlDate(v);
+  let s=(typeof v==='number'?(Number.isInteger(v)?String(v):v.toFixed(0)):String(v)).trim();
+  if(['aadhaar','apaar','parentMobile','mobile','pincode','bankAccount'].includes(field)) return s.replace(/\D/g,'');
+  if(field==='pen') return s.replace(/\s/g,'');
+  if(field==='class') return normClass(s);
+  if(field==='section') return s.toUpperCase().replace(/^SECTION\s*/,'').charAt(0);
+  if(field==='gender'){const u=s.toUpperCase(); return u.startsWith('M')||u.startsWith('B')?'M':u.startsWith('F')||u.startsWith('G')?'F':u.startsWith('T')?'T':'';}
+  if(['bpl','cwsn','scholarship'].includes(field)){const u=s.toUpperCase(); return ['Y','YES','1'].includes(u)?'Yes':(u?'No':'');}
+  if(field==='category') return s.toUpperCase().replace(/\s+/g,'-');
+  if(field==='medium'){const u=s.toLowerCase(); return u.startsWith('tel')?'Telugu':u.startsWith('eng')?'English':u.startsWith('urd')?'Urdu':s;}
+  if(field==='ifsc') return s.toUpperCase().replace(/\s/g,'');
+  return s;
+}
+const nmK=s=>String(s??'').toLowerCase().replace(/\s+/g,' ').trim();
+/* Finds the existing student for an imported row: Admission No, then Aadhaar / APAAR / PEN, then name
+   (with father and mother name when both sides have them, and date of birth to break ties). */
+function matchExisting(rec){
+  if(rec.admNo){const e=db.students.find(s=>s.admNo&&s.admNo===rec.admNo); if(e) return e;}
+  for(const k of ['aadhaar','apaar','pen']){
+    if(rec[k]){const e=db.students.find(s=>s[k]&&s[k]===rec[k]); if(e) return e;}
+  }
+  if(!rec.name) return null;
+  const cands=db.students.filter(s=>nmK(s.name)===nmK(rec.name));
+  if(!cands.length) return null;
+  const fOK=s=>!rec.fatherName||!s.fatherName||nmK(s.fatherName)===nmK(rec.fatherName);
+  const mOK=s=>!rec.motherName||!s.motherName||nmK(s.motherName)===nmK(rec.motherName);
+  let pick=cands.filter(s=>fOK(s)&&mOK(s));
+  if(pick.length>1){const byDob=pick.filter(s=>rec.dob&&s.dob===rec.dob); if(byDob.length) pick=byDob;}
+  return pick.length===1?pick[0]:null;
+}
+function buildImportPlan(grid){
+  const hr=findHeaderRow(grid);
+  if(hr<0) throw new Error('Could not find the column headings. The file should have columns such as Student Name, Date of Birth, Class, Section, or Admission No / APAAR / PEN.');
+  const headers=grid[hr].map(h=>String(h??'').trim());
+  const map=mapHeaders(headers);
+  const mapped=Object.entries(map).map(([ci,f])=>[headers[ci],f]);
+  const unmapped=headers.filter((h,ci)=>h&&map[ci]===undefined);
+  const recs=[], skipped=[], seen=new Set();
+  let total=0;
+  for(let r=hr+1;r<grid.length;r++){
+    const row=grid[r]||[];
+    if(!row.some(c=>String(c??'').trim()!=='')) continue;
+    total++;
+    const rec={};
+    Object.entries(map).forEach(([ci,f])=>{const v=cleanVal(f,row[ci]); if(v!=='') rec[f]=v;});
+    if(!rec.name&&!rec.admNo&&!rec.apaar&&!rec.pen&&!rec.aadhaar){skipped.push({row:r+1,name:'(blank)',why:'name missing'});continue;}
+    const ex=matchExisting(rec);
+    const why=[];
+    if(!ex){
+      if(!rec.name) why.push('name missing');
+      if(!rec.class) why.push('class missing or not VI–X');
+      if(!rec.section) why.push('section missing');
+      else if(!SECTIONS.includes(rec.section)) why.push('section not A–C');
+    }
+    if(why.length){skipped.push({row:r+1,name:rec.name||'(blank)',why:why.join(', ')+' (no matching student)'});continue;}
+    const key=ex?'ex:'+ex.id:(['aadhaar','apaar','pen'].map(k=>rec[k]?k+':'+rec[k]:'').find(Boolean)||('nd:'+rec.name+'|'+(rec.dob||'')+'|'+(rec.fatherName||'')));
+    if(seen.has(key)){skipped.push({row:r+1,name:rec.name||'',why:'duplicate row in this file'});continue;}
+    seen.add(key);
+    recs.push({rec,row:r+1,action:ex?'update':'new',existingId:ex?ex.id:null});
+  }
+  return{headerRow:hr+1,mapped,unmapped,total,recs,skipped};
+}
+function nextAdmNo(){
+  let n;
+  do{db.seq.adm++; n=`ZPHS/${new Date().getFullYear()}/${String(db.seq.adm).padStart(4,'0')}`;}
+  while(db.students.some(s=>s.admNo===n));
+  return n;
+}
+function importPanelHTML(){
+  const P=S.importPlan;
+  let h=`<div class="card"><h2>${T('Import UDISE+ student list','యూడైస్‌ విద్యార్థి జాబితా దిగుమతి')}</h2>
+  <p class="muted">${T('Download the student list from UDISE+ as Excel (.xlsx) or CSV and choose it below. Nothing is saved until you press “Confirm import”. A Word (.docx) table with Admission No, APAAR, PEN, Name, Father and Mother names updates existing students. Students with the same Admission No, Aadhaar, APAAR or PEN, or the same name with the same father/mother name, are updated, not duplicated.','యూడైస్‌ నుండి విద్యార్థి జాబితాను ఎక్సెల్‌ (.xlsx) లేదా CSV గా డౌన్‌లోడ్‌ చేసి ఇక్కడ ఎంచుకోండి. “దిగుమతిని నిర్ధారించండి” నొక్కే వరకు ఏదీ సేవ్‌ కాదు.')}</p>
+  <div class="row"><input type="file" accept=".xlsx,.csv,.docx" onchange="previewImport(this.files[0])" style="max-width:380px"></div>`;
+  if(P){
+    const news=P.recs.filter(r=>r.action==='new').length, upd=P.recs.length-news;
+    const inc=P.recs.filter(r=>missingFields(r.rec).length).length;
+    h+=`<div style="margin-top:14px"><b>${esc(S.importFileName||'')}</b> — Rows read: ${P.total} ·
+      <span class="badge ok">New ${news}</span> <span class="badge">Update ${upd}</span>
+      <span class="badge warn">Skipped ${P.skipped.length}</span> <span class="badge warn">Incomplete ${inc}</span></div>
+    <p class="muted" style="font-size:12px">Heading row ${P.headerRow}. Recognised columns: ${esc(P.mapped.map(([x,f])=>`${x} → ${f}`).join(' · ')||'none')}</p>
+    ${P.unmapped.length?`<p class="muted" style="font-size:12px">Columns not imported: ${esc(P.unmapped.join(', '))}</p>`:''}`;
+    if(P.skipped.length) h+=`<details style="margin-top:8px"><summary>Skipped rows (${P.skipped.length})</summary>${tableHTML(['Row','Name','Reason'],P.skipped.slice(0,300).map(s=>[s.row,s.name,s.why]),null)}</details>`;
+    h+=`<div style="margin-top:12px">${tableHTML(['Action','Adm No','Name','Class','Sec','Aadhaar','Father'],P.recs.slice(0,10).map(r=>[r.action==='new'?'New':'Update',r.rec.admNo||'(auto)',r.rec.name,r.rec.class,r.rec.section,maskAadhaar(r.rec.aadhaar),r.rec.fatherName||'—']),null)}
+      ${P.recs.length>10?`<div class="muted" style="margin-top:6px">…and ${P.recs.length-10} more</div>`:''}</div>
+    <div class="row" style="margin-top:12px"><button class="btn acc" onclick="commitImport()">✅ Confirm import (${P.recs.length} students)</button>
+      <button class="btn ghost" onclick="S.importPlan=null;render()">Cancel</button></div>`;
+  }
+  return h+'</div>';
+}
+async function previewImport(file){
+  if(!file) return;
+  try{
+    const grid=await readGrid(file);
+    S.importPlan=buildImportPlan(grid);
+    S.importFileName=file.name;
+    if(!S.importPlan.recs.length) toast('No valid student rows found in this file',true);
+  }catch(err){
+    S.importPlan=null;
+    toast(err.message||'Could not read this file',true);
+  }
+  render();
+}
+function commitImport(){
+  const P=S.importPlan; if(!P) return;
+  let added=0, updated=0;
+  P.recs.forEach(({rec,action,existingId})=>{
+    if(action==='update'){
+      const e=db.students.find(s=>s.id===existingId); if(!e) return;
+      if(rec.admNo&&!e.admNo&&!db.students.some(s=>s.admNo===rec.admNo)) e.admNo=rec.admNo;
+      const {admNo,...rest}=rec;
+      Object.assign(e,rest);
+      updated++;
+    }else{
+      const admNo=rec.admNo||'';
+      db.students.push({id:'st'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+        createdOn:today(),status:'Active',...rec,admNo});
+      added++;
+    }
+  });
+  save();
+  S.importPlan=null;
+  S.view='students';
+  render();
+  toast(`Import complete: ${added} new, ${updated} updated`);
+}
+
+/* ==================== START ==================== */
+render();
+</script>
+</body>
+</html>
